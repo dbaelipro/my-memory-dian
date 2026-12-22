@@ -4,7 +4,7 @@ Les grandes étapes du modèle MyMemoryEngine, pour celles et ceux qui l'utilise
 
 ## 6.0 — Le vocabulaire des méthodes (2026-12-17)
 
-Versions 6.0.0, 6.0.21, 6.0.22, 6.0.24, 6.0.26 et 6.0.27. La démo prend le vocabulaire de GTD et de Building a Second Brain, comme le moteur dont elle est tirée, et sa numérotation rejoint la sienne (d'où le saut de 1.1 à 6.0).
+Versions 6.0.0, 6.0.21, 6.0.22, 6.0.24, 6.0.26, 6.0.27 et 6.0.28. La démo prend le vocabulaire de GTD et de Building a Second Brain, comme le moteur dont elle est tirée, et sa numérotation rejoint la sienne (d'où le saut de 1.1 à 6.0).
 
 **Nouveautés**
 - **Areas, projets, Main.** Une area par projet Claude (`areas/<Area>/`), un projet par conversation (`areas/<Area>/projects/`), et la conversation **Main** pour le tableau de bord `MAIN.md`. Les mots « domaine », « epic » et HOME disparaissent.
@@ -40,6 +40,11 @@ Versions 6.0.0, 6.0.21, 6.0.22, 6.0.24, 6.0.26 et 6.0.27. La démo prend le voca
 **6.0.27 — archiver sans rien perdre**
 - Le skill `second-brain` sait archiver une note : `git mv` dans `docs/archives/` de l'area, liens corrigés, jamais de suppression.
 - Au lancement d'un projet, il propose un nettoyage juste à temps : au plus cinq notes de l'area qui n'aident pas ce projet, archivées après validation.
+
+**6.0.28 — une définition de l'area, un modèle parlant**
+- Une area est une responsabilité durable que vous choisissez d'entretenir hors de votre emploi : passion, compétence, engagement, lieu de vie.
+- Le modèle d'area devient un exemple concret (un potager, trois projets, un document), et `SESSIONS.md` montre l'état de chaque projet actif.
+- La veille quotidienne se lit dans le dépôt, sans skill à installer, et garde son compte rendu dans `VEILLE.md`.
 
 **Pour passer de 1.1 à 6.0**
 - Lancez le prompt [Mettre à jour le moteur](README.md#mettre-à-jour-le-moteur) dans votre conversation HOME, puis renommez-la **Main**.

@@ -4,53 +4,53 @@ home: https://claude.ai/code/session_<id>
 language: fr
 updated: 2026-11-15
 ---
-# Exemple
+# Jardin
 
-%% Fiche area en trois parties : 1. État de l'art (lu au lancement d'un projet) ; 2. Manques et idées (pour choisir un incrément) ; 3. Bon à savoir (le minimum à ne pas ignorer, pas à lire). Cette forme est un prérequis du closing. Exemple réel : le Readme de MyMemoryEngine. %%
+%% Fiche area en trois parties : 1. État de l'art (lu au lancement d'un projet) ; 2. Manques et idées (pour choisir un incrément) ; 3. Bon à savoir (le minimum à ne pas ignorer). Cette forme est un prérequis du closing. Ce modèle est une area d'exemple (Jardin) : remplace ses noms et ses textes. Exemple réel : le Readme de MyMemoryEngine. %%
 
 ## Cadrage
-%% Facultatif : instructions de comportement pour Claude dans tout projet de cette area, appliquées avant le reste. Copie des instructions du projet Claude : en cas de changement, les deux textes sont mis à jour ensemble. Section retirée si le projet Claude n'a pas d'instruction de comportement. %%
+%% Facultatif : instructions de comportement pour Claude dans tout projet de cette area, appliquées avant le reste ; copie des instructions du projet Claude. Retirée si le projet Claude n'en a pas. %%
 > Par exemple : poser des questions plutôt que livrer des réponses, signaler les angles morts.
 
 ## 1. État de l'art
-**Raison d'être** : ce que cette area m'apporte, en une phrase. Vérifiée à chaque closing.
+**Raison d'être** : cultiver un potager qui nourrit la maison toute l'année, sans y passer tous mes week-ends. Vérifiée à chaque closing.
 
-**Situation** : deux lignes au plus : ce que le dernier projet a apporté, ce qui est en cours.
+**Situation** : le potager pilote de 2026 a donné des tomates mais peu de carottes ; le sol de la grande parcelle reste à préparer avant le printemps.
 
-Apprentissages de Example project précédent (AAAA-MM-JJ) :
-1. **Titre court** (principal) : ce que le projet a appris sur son objectif ou sur l'area ; préciser s'il révèle un problème, et s'il est accepté.
-- Remarques annexes : pratiques de travail observées, sans lien direct avec l'objectif.
+Apprentissages de 00-PotagerPilote (2026-09-30) :
+1. **Un sol non préparé coûte une saison** (principal) : les carottes ont fourché dans un sol tassé ; accepté, il motive le projet en cours.
+- Remarques annexes : noter chaque semis le jour même, sinon le calendrier se perd.
 
 **Projets**
 
 | Projet | Phase | Prochaine action | Maj |
 |---|---|---|---|
-| [[Example project]] | organizing | Rédiger le plan en trois parties | 2026-11-14 |
-| [[Example pending project]] | brainstorming | Lister les trois options | 2026-11-10 |
-| [[Example idea]] | brainstorming | — | 2026-11-02 |
+| [[01-PreparerLeSol]] | organizing | Rédiger le plan de préparation en trois parties | 2026-11-14 |
+| [[02-PlanifierLesSemis]] | brainstorming | Lister les trois calendriers de semis possibles | 2026-11-10 |
+| [[03-FaireLeCompost]] | brainstorming | — | 2026-11-02 |
 
-**Next** : le projet suivant, en une ligne.
+**Next** : planifier les semis, une fois le sol prêt.
 
 ## 2. Manques et idées
 **Manques** (laissés ouverts ; sévérité : haute, moyenne, basse)
 
 | Manque | Sévérité |
 |---|---|
-| Un manque de l'area, en une ligne | Moyenne |
+| Pas de point d'eau près de la parcelle | Moyenne |
 
 **Idées** (difficulté : faible, moyenne, forte ; incrément au format PDCA : Plan → Do → Check → Act)
 
 | Idée | Difficulté | Incrément PDCA |
 |---|---|---|
-| Une idée, en quelques mots | Faible | Ce qu'on prévoit → ce qu'on fait → comment on vérifie → ce qu'on en fait ensuite |
+| Récupérer l'eau de pluie du garage | Faible | Choisir une cuve → la poser → vérifier le niveau après une pluie → décider d'en ajouter une |
 
 ## 3. Bon à savoir
-**Pratique de l'area** : décrire, dans `docs/standards/`, comment cette area applique ses méthodes (un standard avec Gap analysis), en partant de [[standard-gtd-practice]] et [[standard-second-brain-practice]] au lieu de réinventer la roue ; la citer ici.
+**Pratique de l'area** : un standard dans `docs/standards/` (voir [[standard-gtd-practice]] et [[standard-second-brain-practice]]) ; à citer ici.
 
-- Règles ou limites à ne pas ignorer dans cette area.
-- Documents clés : [[Example document]].
+- Pas de traitement chimique sur la parcelle.
+- Document clé : [[Plan de préparation du sol]].
 - Sources : fiches de `docs/resources/`.
 
 ## Messages
-%% Messages reçus des autres areas et de Main, une ligne chacun : `- AAAA-MM-JJ — de X/Y : message`. Lus à chaque reprise de conversation, retirés une fois traités. Section retirée quand elle est vide. %%
-- 2026-01-01 — de Main : exemple de message.
+%% Une ligne par message reçu, `- AAAA-MM-JJ — de X/Y : message`, retiré une fois traité ; section retirée quand elle est vide. %%
+- 2026-01-01 — de Main : la parcelle est bêchée jusqu'à la clôture nord, pense à l'indiquer dans le plan.

@@ -8,6 +8,7 @@ updated: 2026-12-17
 
 | Version | Date | Changement |
 |---|---|---|
+| 6.0.28 | 2026-12-22 | Synchronisé sur le moteur source 6.0.28 : une seule définition de l'area (responsabilité durable hors emploi), reprise par le README ; modèle d'area parlant (Jardin, trois projets et un document) ; `SESSIONS.md` montre l'état des projets actifs et met à part ceux en brainstorming ; mise au carré depuis Main ; `personal-monitoring` lu dans le dépôt, sans déploiement, avec son compte rendu `VEILLE.md` |
 | 6.0.27 | 2026-12-18 | Synchronisé sur le moteur source 6.0.27 : `second-brain` gagne « Archiver » (`docs/archives/`, `git mv`, liens corrigés, jamais de suppression) et le « Nettoyage juste à temps » au lancement d'un projet (au plus cinq notes de son area) ; deux scénarios de test en plus (9) |
 | 6.0.26 | 2026-12-18 | Synchronisé sur le moteur source 6.0.25 et 6.0.26 : `tests/test_suite.md`, un prompt unique pour rejouer tous les scénarios dans des copies jetables ; modèle d'exemple qui passe `sessions.py`, « Example project » en `organizing` ; `memory-engine` propose de laisser un second projet en `brainstorming` ; `second-brain` traite une page illisible et précise le champ `area` |
 | 6.0.24 | 2026-12-17 | Synchronisé sur le moteur source 6.0.24 : skills alignés sur la 6.0 (priorité 1 selon le `weight`, « À ne pas travailler » retiré de `MAIN.md`, version « majeur », règle de branche de `standard-engine`, commit `X : mise au carré`, `docs/archives/` dans les Archives PARA) ; installation en une ligne avec `INSTALL.md` |

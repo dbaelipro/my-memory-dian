@@ -1,6 +1,6 @@
 ---
 type: system
-version: 6.0.27
+version: 6.0.28
 updated: 2026-12-17
 ---
 # Conventions
@@ -38,5 +38,5 @@ Chaque geste du système a son standard, une page, avec son « bon » visible et
 - **Tâches planifiées** : la **revue hebdomadaire** du samedi (préparation seule, puis cérémonie dans Main avec `/memory-engine revue`, prompt `prompts/revue-hebdomadaire.md`) et la **veille quotidienne** (skill `personal-monitoring`). `SESSIONS.md` est régénéré par chaque session avec `_memory_engine/bin/sessions.py`, jamais à la main.
 - **Revue de cohérence des areas** (à la demande, `/memory-engine revue-areas`) : prompt `prompts/revue-areas.md`, décisions dans `areas/MyMemoryEngine/docs/Areas coherence.md`, créé à la première revue.
 - **Contrôle** : `sessions.py` vérifie la mémoire (types et phases connus, un seul projet actif par area, `session` et `weight`, `waiting_since`, agents et skills à la version du moteur, liens à alias dans les tableaux).
-- **Mise au carré** d'une area : à la demande, dans une conversation de cette area.
+- **Mise au carré** d'une area (format v6, Readme en trois parties) : depuis Main seulement, sans attendre de validation, une area par commit, sauf area à projet actif.
 - **Agent de collecte** `linkedin-collect` : lancé depuis Main, source dans `_memory_engine/agents/`, déployé dans `.claude/agents/`.

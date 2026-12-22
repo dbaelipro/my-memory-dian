@@ -5,7 +5,7 @@ description: À utiliser dès le premier message de toute conversation dans un p
 
 # Mémoire : conversation ↔ projet
 
-**Version du moteur : 6.0.27.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
+**Version du moteur : 6.0.28.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
 
 La mémoire est un dépôt GitHub privé de l'utilisateur. Les réglages de l'utilisateur (propriétaire, langue, tâches) sont dans `_memory_engine/settings.md`. Ses règles sont dans `_memory_engine/Conventions.md` : en cas d'écart, elles priment sur ce skill. Réponds en français.
 
@@ -40,7 +40,7 @@ Sans la commande aussi : dès le premier message d'une conversation dans un proj
 - Lis la section **Cadrage** de `areas/X/Readme.md` si elle existe, et applique-la avant tout le reste, pendant toute la conversation.
 - Lis la partie **1. État de l'art** de `areas/X/Readme.md` et le frontmatter des fiches de `areas/X/projects/`.
   - Readme absent → propose de créer l'area à partir de `_memory_engine/model/example/Readme.md` et demande la **langue des documents** de l'area (`language`, `fr` par défaut). Un nom d'area s'écrit sans espace ni accent (`MyCareer`) : si le nom du projet Claude en a, propose d'abord de renommer le projet Claude. Demande aussi si le projet Claude a des instructions de comportement à recopier dans la section **Cadrage**. Propose enfin de décrire la **pratique** de l'area dans `docs/standards/`, en partant des standards de référence `standard-gtd-practice` et `standard-second-brain-practice` (dans `areas/MyMemoryEngine/docs/standards/`) avec leur Gap analysis : ne réinvente pas la roue.
-  - Area hors format v6 (entrées autres que `Readme.md`, `projects/` et `docs/`) → signale-le et propose la mise au carré (section 8), jamais d'office.
+  - Area hors format v6 (entrées autres que `Readme.md`, `projects/` et `docs/`) → signale-le en une ligne : la mise au carré se fait depuis Main (section 8), pas ici.
 - **Messages** (obligatoire à chaque reprise) : lis la section **Messages** en fin de `areas/X/Readme.md`. S'il y en a, présente-les un par un ; l'utilisateur décide de ce que chacun devient (idée, manque, Bon à savoir, document, action du projet, ou rien) ; retire le message traité et enregistre avec `X : messages traités`.
 - **Pas de travail sans fiche** : une conversation qui travaille sur un projet (livrables, commits, décisions) crée sa fiche en `brainstorming` dès son premier travail, sans attendre (sinon ni `sessions.py` ni ce skill ne peuvent appliquer « un projet actif par area »).
 - Lis la `phase` de la fiche Y et propose de poursuivre cette phase :
@@ -143,22 +143,23 @@ Un projet terminé reste en `monitoring` et peut recevoir de petites évolutions
 5. `git push origin main`.
 
 ## 8. Mettre une area au carré (format v6)
-Sur demande seulement, dans une conversation de l'area. Jamais pour `sources/linkedin/`.
-1. Inventorie les fichiers de l'area et repère les candidats projets (nom commençant par « Project », dossiers de projet, notes avec des actions).
-2. Pose les questions une à la fois (« point 1/3 ») : quels candidats sont des projets, leur stade, l'intention de l'area.
-3. Crée `Readme.md` depuis le modèle, déplace chaque projet validé dans `projects/<nom>.md` (fiche au format du modèle, contenu d'origine conservé sous l'en-tête), déplace tout le reste dans `docs/` en gardant les sous-dossiers, garde ou crée `docs/resources/` pour les sources externes.
-4. Corrige les liens cassés par les déplacements.
-5. Un seul commit : `X : mise au carré`, sans modifier le contenu des documents.
+Depuis la conversation **Main seulement**, sans attendre de validation (tout est dans Git) : une area par commit, à la demande de l'utilisateur ou quand Main repère une area hors format. Jamais pour `sources/linkedin/`. Une area qui a un projet actif (`organizing`, `running`, `closing`) est sautée et signalée : un sujet à la fois.
+1. **Arborescence** : `Readme.md`, `projects/` (une fiche par projet, rien d'autre), `docs/` (avec `resources/`, `standards/`, `archives/` au besoin). Déplace dans `docs/` tout le reste en gardant les sous-dossiers ; une fiche projet hors de `projects/` y va, au format du modèle, contenu d'origine conservé sous l'en-tête.
+2. **Readme en trois parties**, sur le modèle `_memory_engine/model/example/Readme.md` : reprends tout le contenu existant à sa place (raison d'être, situation, apprentissages, projets, Next ; manques et idées ; Bon à savoir ; Cadrage en tête et Messages en fin s'ils existent), sans rien perdre ni inventer. Ce qui manque s'écrit « à préciser ». Frontmatter : `type: area`, `home`, `language`, `updated`, et `max_active_projects` s'il existait.
+3. **Vocabulaire v6** : « area », phases et champs en anglais, `[[Nom]]` sans chemin.
+4. Corrige les liens cassés par les déplacements, lance `sessions.py`.
+5. Un seul commit : `X : mise au carré`, sans modifier le contenu des documents. À la fin de la série, résume en une ligne par area ce qui a bougé et ce qui reste « à préciser ».
 
 ## 9. Conversation Main (fichiers racine)
 Si le dépôt n'est pas encore installé (il reste des `<votre-compte>/<votre-memoire>`), Main commence par l'installation : clone https://github.com/dbaelipro/my-memory-dian à côté et suis son `INSTALL.md`.
-La conversation « Main », hors area, est **très légère** : pas de question sur l'area, pas de fiche projet. Elle fait cinq choses, rien d'autre :
+La conversation « Main », hors area, est **très légère** : pas de question sur l'area, pas de fiche projet. Elle fait six choses, rien d'autre :
 - **contrôler l'ordre des projets** : lire `SESSIONS.md` et la ligne Next des Readme, signaler à l'utilisateur une area sans projet actif ou un ordre à revoir ; elle ne décide rien à la place des conversations de projet ;
 - **collecter les posts LinkedIn**, à la demande de l'utilisateur ou quand la revue hebdomadaire (section 11) signale un retard : lancer l'agent `linkedin-collect` (source `_memory_engine/agents/linkedin-collect.md`, déployé dans `.claude/agents/`, modèle Haiku), qui relève par Claude dans Chrome les posts enregistrés pas encore importés, les écrit directement dans `areas/<Area>/docs/resources/` et pousse un commit par lot ; vérifier son compte rendu. Tâche mécanique : Main reste léger. Il faut l'ordinateur de l'utilisateur allumé, Chrome ouvert et l'extension Claude connectée ;
 - **ranger d'anciennes notes LinkedIn restées dans `sources/linkedin/`**, à la demande de l'utilisateur, area par area : `python3 _memory_engine/bin/linkedin.py pending` dit ce qui reste, `python3 _memory_engine/bin/linkedin.py move <Area>` déplace les notes dans `areas/<Area>/docs/resources/` (texte intact, rien n'est résumé) ; corriger les liens qui pointaient vers `sources/linkedin/`, puis un commit `racine : <Area> rangé` ;
 - **mener la revue hebdomadaire avec l'utilisateur** (`/memory-engine revue`, section 11) : vider la tête, Inbox à zéro, projets un par un ; elle met à jour `MAIN.md` et `REVUE.md` ;
+- **mettre les areas au carré** (section 8), une par commit ;
 - **vérifier régulièrement que le skill marche bien** : comparer le skill déployé à `_memory_engine/skills/memory-engine/SKILL.md`, relancer `python3 _memory_engine/bin/sessions.py`, et déposer chaque écart en retour d'usage (section 6).
-À chaque reprise, elle lit la section **Messages** en fin de `MAIN.md` et la traite comme une area (section 1). Elle peut écrire un message à une area (section 6, « Messages entre areas »). Pour le reste, elle n'écrit que les fichiers racine, plus les notes de `sources/linkedin/` par l'agent de collecte et leur rangement dans `docs/resources/` : `MAIN.md` (tableau de bord : priorités, accès, limites, Messages, Inbox, lien de la session Main), `README.md` (ce qu'est la mémoire, à ne changer que sur demande), `SESSIONS.md` (par le script), `REVUE.md` (par la revue hebdomadaire) et `CLAUDE.md`. Elle ne recopie aucune donnée des areas ou des projets. Elle ne modifie jamais le système (skill, `_memory_engine/`, agents compris) : c'est le rôle des projets de MyMemoryEngine. Si la conversation Main change, mets à jour son lien dans `MAIN.md`.
+À chaque reprise, elle lit la section **Messages** en fin de `MAIN.md` et la traite comme une area (section 1). Elle peut écrire un message à une area (section 6, « Messages entre areas »). Pour le reste, elle n'écrit que les fichiers racine, la mise au carré des areas (section 8), plus les notes de `sources/linkedin/` par l'agent de collecte et leur rangement dans `docs/resources/` : `MAIN.md` (tableau de bord : priorités, accès, limites, Messages, Inbox, lien de la session Main), `README.md` (ce qu'est la mémoire, à ne changer que sur demande), `SESSIONS.md` (par le script), `REVUE.md` (par la revue hebdomadaire) et `CLAUDE.md`. Elle ne recopie aucune donnée des areas ou des projets. Elle ne modifie jamais le système (skill, `_memory_engine/`, agents compris) : c'est le rôle des projets de MyMemoryEngine. Si la conversation Main change, mets à jour son lien dans `MAIN.md`.
 - `SESSIONS.md` liste les projets en `brainstorming`, `organizing`, `running` et `closing`, puis ceux en `monitoring` (section « En maintenance »), avec le lien de leur session. Il est généré : ne l'écris jamais à la main, lance le script.
 - Deux tâches planifiées : la revue hebdomadaire (section 11) et la veille quotidienne (skill `personal-monitoring`, lecture seule) ; pour le reste, chaque session régénère `SESSIONS.md` en enregistrant.
 - Commits de Main : `racine : <ce qui a changé>`. Une évolution des règles, du skill ou de `_memory_engine/bin/` se fait dans un projet de MyMemoryEngine : `systeme : <ce qui a changé>`.

@@ -9,7 +9,7 @@ Vous travaillez avec Claude sur plusieurs sujets : votre carrière, un outil tec
 ## L'idée en cinq principes
 
 1. **La mémoire est un dépôt, pas une conversation.** Tout ce qui compte vit dans un dépôt GitHub privé, en fichiers Markdown versionnés. Claude les lit au début de chaque conversation et les met à jour par un commit à chaque étape. Une conversation devient jetable : on peut la quitter sans rien perdre.
-2. **Tout est rangé par area.** Une area est un domaine durable de votre vie (`MyCareer`, `TechEngineering`, `PersonalTrips`). Elle contient des projets, des documents et des sources. Un projet, lui, a un objectif, des critères de succès et une fin.
+2. **Tout est rangé par area.** Une area est une responsabilité durable que vous choisissez d'entretenir hors de votre emploi : une passion, une compétence, un engagement, un lieu de vie (`MyCareer`, `TechEngineering`, `PersonalTrips`). Elle n'a pas de fin. Elle contient des projets, des documents et des sources. Un projet, lui, a un objectif, des critères de succès et une fin.
 3. **Une conversation, un projet.** Chaque projet a une fiche (`areas/X/projects/Y.md`) qui dit où il en est et quelle est sa prochaine action. Ouvrir la conversation du projet, c'est reprendre exactement là où vous vous étiez arrêté.
 4. **Le focus est une règle, pas un effort.** Un seul projet actif par area, une seule prochaine action par projet, une revue chaque semaine. La conversation **Main** est le tableau de bord : elle montre les priorités et vous dit quoi faire ensuite.
 5. **Les règles sont dans le dépôt.** Les [Conventions](_memory_engine/Conventions.md) et des standards d'une page décrivent chaque geste ; un skill Claude les applique. Pour changer le comportement de Claude, on modifie un fichier et on fait un commit. Pas de serveur, pas de base de données.
@@ -115,7 +115,7 @@ Pas de secrets (mots de passe, clés, jetons), pas de données internes d'un emp
 | Skill `second-brain` | Recommandé | Comme `memory-engine`, avec le second ZIP |
 | Connecteur Google Drive | Option Drive | Réglages de Claude, connecteurs |
 | Claude dans Chrome (extension) | Option collecte LinkedIn | Chrome Web Store, sur l'ordinateur qui fait la collecte |
-| Skill `personal-monitoring` | Option veille | Comme `memory-engine` : au plus trois sujets par jour, d'après vos projets en cours |
+| Skill `personal-monitoring` | Option veille | Rien à installer : la tâche planifiée le lit dans le dépôt. Au plus trois sujets par jour, d'après vos projets en cours, gardés dans `VEILLE.md` |
 | Skill `content-review` | Option relecture | Comme `memory-engine`, avec le ZIP de `_memory_engine/skills/content-review/` |
 
 Les skills du compte suivent dans Claude Code : ils sont synchronisés au démarrage de chaque session.

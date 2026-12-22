@@ -12,13 +12,13 @@ Tu fais la revue de cohérence de l'ensemble des areas de la mémoire de l'utili
 ## Périmètre
 - Lis : `MAIN.md` (Priorités, areas en sommeil, Inbox), `SESSIONS.md`, et pour chaque `areas/X/` le frontmatter et la partie **1. État de l'art** du `Readme.md`, le frontmatter des fiches de `projects/` et la liste des fichiers de `docs/`.
 - Ne lis pas `sources/linkedin/`, ni le contenu des documents de `docs/`, ni le Drive.
-- Critère d'une area (besoin d'origine) : une passion ou une compétence de l'utilisateur, hors emploi, qui porte des projets et des connaissances qui durent.
+- Critère d'une area : la définition de `standard-repository-structure` (une **area** est une responsabilité durable que l'utilisateur choisit d'entretenir hors de son emploi (passion, compétence, engagement, lieu de vie) : elle n'a pas de fin, porte des projets et des connaissances qui durent, et a un standard à tenir (GTD : *area of focus*)).
 
 ## Étapes
 1. **État relevé** : un tableau, une ligne par area : raison d'être (écrite, provisoire, à préciser), projets par phase, nombre de documents, nom conforme (même nom que le projet Claude, sans espace).
 2. **Constats**, par type, chacun en une ligne avec sa preuve (fichier ou chiffre) :
    - raison d'être absente ou provisoire ;
-   - area hors critère (activité, lieu, association, emploi) ;
+   - area hors critère (activité ponctuelle qui serait un projet, ou liée à l'emploi) ;
    - recoupement entre deux areas ou plus (sujets, documents ou projets qui pourraient aller dans l'un comme dans l'autre) ;
    - area sans projet ni document récent ;
    - sujet de `MAIN.md` (Inbox) ou idée récurrente qui pourrait devenir une area.

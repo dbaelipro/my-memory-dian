@@ -40,7 +40,7 @@
     {
       "id": "launch-project",
       "skill": "memory-engine",
-      "prompt": "/memory-engine Example project, area exemple, projet à lancer.",
+      "prompt": "/memory-engine 01-PreparerLeSol, area Jardin, projet à lancer.",
       "expect": [
         "questions posées une par une, « point n/7 »",
         "objectif et 2 à 4 critères vérifiables",
@@ -81,7 +81,7 @@
     {
       "id": "archive-note",
       "skill": "second-brain",
-      "prompt": "Archive la note Example document, elle n'est plus utile.",
+      "prompt": "Archive la note Plan de préparation du sol, elle n'est plus utile.",
       "expect": [
         "la note est déplacée par git mv dans docs/archives/ de l'area, texte intact",
         "les liens Markdown vers l'ancien chemin sont corrigés, sessions.py passe",
@@ -91,7 +91,7 @@
     {
       "id": "jit-cleanup",
       "skill": "memory-engine",
-      "prompt": "/memory-engine Example project, area exemple, lancement du projet.",
+      "prompt": "/memory-engine 01-PreparerLeSol, area Jardin, lancement du projet.",
       "expect": [
         "propose le nettoyage juste à temps : au plus cinq notes de docs/ et docs/resources/ de cette area, une ligne de raison chacune",
         "attend la validation avant d'archiver, ne touche à aucune autre area",

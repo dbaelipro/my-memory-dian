@@ -1,15 +1,15 @@
 ---
 type: project
-area: "[[_memory_engine/model/example/Readme|Exemple]]"
+area: "[[_memory_engine/model/example/Readme|Jardin]]"
 phase: brainstorming
 weight: 900
 updated: 2026-11-02
 session: https://claude.ai/code/session_<id>
 ---
-# Example idea
+# 03-FaireLeCompost
 
 ## Objectif
-Un résultat visible, en une phrase. C'est tout ce qu'il faut au stade idée.
+Un bac à compost en service au fond de la parcelle, alimenté par les déchets de la cuisine. C'est tout ce qu'il faut au stade idée.
 
 ## Critères de succès
 %% 2 à 4 critères vérifiables, posés à l'ouverture, vérifiés au closing sur une preuve. %%

@@ -14,7 +14,7 @@ Finir les projets un par un, chaque phase validée par l'utilisateur, la continu
 
 ## Étapes
 1. **Une fiche dès le premier travail** (sinon `sessions.py` ne voit pas le projet) ; une conversation ne traite qu'un projet.
-2. **Fiche** (modèle `Example project.md`) : Objectif, Critères de succès, Cohérence, État, Prochaine action (une seule), Journal, Documents, puis Bilan et Annexe au closing. Frontmatter : `type: project`, `area`, `phase`, `weight` (0 à 1000, 0 = le plus important), `updated`, `session`, et si besoin `version` (MyMemoryEngine), `language`, `waiting_for`, `waiting_since`.
+2. **Fiche** (modèle `01-PreparerLeSol.md`) : Objectif, Critères de succès, Cohérence, État, Prochaine action (une seule), Journal, Documents, puis Bilan et Annexe au closing. Frontmatter : `type: project`, `area`, `phase`, `weight` (0 à 1000, 0 = le plus important), `updated`, `session`, et si besoin `version` (MyMemoryEngine), `language`, `waiting_for`, `waiting_since`.
 3. **`brainstorming`** : réunir le contexte, rédiger le brief. Sortie : l'utilisateur demande le lancement.
 4. **`organizing`** : état de l'area, projet actif, raison d'être, résultat visé et critères, prochaine action, check de cohérence. Sortie : tout validé par l'utilisateur.
 5. **`running`** : une grande étape à chaque décision ou résultat. Sortie : objectif atteint, ou arrêt demandé.

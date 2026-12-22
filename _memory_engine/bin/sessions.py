@@ -3,8 +3,9 @@
 
 Usage, depuis n'importe où :  python3 _memory_engine/bin/sessions.py
 
-- SESSIONS.md : une ligne par projet en collecte ou actif, triée par `weight` (0 = le plus important, jusqu'à 1000),
-  avec sa phase et le lien de sa session Claude ;
+- SESSIONS.md : tableau principal des projets actifs (organizing, running, closing), triés par `weight` (0 = le plus important,
+  jusqu'à 1000), avec leur phase, leur état (première ligne de la section « État » de la fiche) et le lien de leur session Claude ;
+  puis, dans « En brainstorming », les projets en brainstorming, sans état ;
   puis, dans « En maintenance », les projets en monitoring qui ont un lien de session ;
   puis, dans « Conversations Home », le lien `home` du Readme de chaque area qui en a un.
   Le fichier n'est réécrit (et `updated` changé) que si son contenu change.
@@ -99,15 +100,32 @@ def homes():
     return out
 
 
+def state_of(f, limit=140):
+    """Première ligne de la section « État » de la fiche, raccourcie ; « — » si elle manque."""
+    m = re.search(r"(?ms)^## État\s*\n(.*?)(?=^## |\Z)", f.read_text(encoding="utf-8"))
+    line = next((l.strip() for l in m.group(1).splitlines() if l.strip()), "") if m else ""
+    line = re.sub(r"\s+", " ", line)
+    return cell(line if len(line) <= limit else line[:limit].rsplit(" ", 1)[0] + "…")
+
+
 def render(maj, projects, maintained):
-    table = ["| Poids | Area | Projet | Phase | En attente | Session Claude | Maj |", "|---|---|---|---|---|---|---|"]
-    for area, f, meta in projects:
+    active = [p for p in projects if p[2]["phase"] != "brainstorming"]
+    brainstorming = [p for p in projects if p[2]["phase"] == "brainstorming"]
+
+    def row(area, f, meta, with_state):
         session = f"[rouvrir]({meta['session']})" if has_session(meta) else "—"
-        weight = meta.get("weight") or "—"
         waiting = f"{cell(meta['waiting_for'])} (depuis {meta.get('waiting_since', '?')})" if meta.get("waiting_for") else "—"
-        table.append(f"| {weight} | {area} | {link(cell(f.stem), f)} | {meta['phase']} | {waiting} | {session} | {meta.get('updated', '—')} |")
-    if not projects:
-        table.append("| — | — | Aucun projet en cours | — | — | — | — |")
+        state = f" {state_of(f)} |" if with_state else ""
+        return (f"| {meta.get('weight') or '—'} | {area} | {link(cell(f.stem), f)} | {meta['phase']} |{state} {waiting} | "
+                f"{session} | {meta.get('updated', '—')} |")
+
+    table = ["| Poids | Area | Projet | Phase | État | En attente | Session Claude | Maj |", "|---|---|---|---|---|---|---|---|"]
+    table += [row(*p, True) for p in active]
+    if not active:
+        table.append("| — | — | Aucun projet en cours | — | — | — | — | — |")
+    if brainstorming:
+        table += ["", "## En brainstorming", "", "| Poids | Area | Projet | Phase | En attente | Session Claude | Maj |", "|---|---|---|---|---|---|---|"]
+        table += [row(*p, False) for p in brainstorming]
     if maintained:
         table += ["", "## En maintenance", "", "| Area | Projet | Session Claude | Maj |", "|---|---|---|---|"]
         for area, f, meta in maintained:
@@ -120,7 +138,8 @@ def render(maj, projects, maintained):
     return "\n".join([
         "---", "type: root", f"updated: {maj}", "---", "# Sessions", "",
         "<!-- Généré par _memory_engine/bin/sessions.py (ouverture, grande étape, fermeture) : "
-        "ne pas modifier à la main. Une ligne par projet en collecte ou actif, triée par poids (0 = le plus important), avec sa phase et le lien de sa session Claude ; "
+        "ne pas modifier à la main. Tableau principal : projets actifs triés par poids (0 = le plus important), avec phase, état et lien de session Claude ; "
+        "les projets en brainstorming dans un tableau en dessous ; "
         "les projets en maintenance à part. -->",
         "", *table, ""])
 
