@@ -7,7 +7,7 @@ Usage, depuis n'importe où :  python3 _memory_engine/bin/sessions.py
   jusqu'à 1000), avec leur phase, leur état (première ligne de la section « État » de la fiche) et le lien de leur session Claude ;
   puis, dans « En brainstorming », les projets en brainstorming, sans état ;
   puis, dans « En maintenance », les projets en monitoring qui ont un lien de session ;
-  puis, dans « Conversations Home », le lien `home` du Readme de chaque area qui en a un.
+  puis, dans « Home des areas », le lien `home` (projet Claude) du Readme de chaque area qui en a un.
   Le fichier n'est réécrit (et `updated` changé) que si son contenu change.
 - Vérifications (code retour 1 si l'une échoue) :
   - aucune ligne de tableau ne contient un lien à alias `[[chemin|texte]]`
@@ -91,7 +91,7 @@ def has_session(meta):
 
 
 def homes():
-    """Conversations Home des areas : (area, Readme, lien), d'après le champ `home` du Readme."""
+    """Home des areas (leur projet Claude) : (area, Readme, lien), d'après le champ `home` du Readme."""
     out = []
     for readme in sorted((ROOT / "areas").glob("*/Readme.md"), key=lambda p: p.parent.name.lower()):
         url = frontmatter(readme.read_text(encoding="utf-8")).get("home", "")
@@ -132,7 +132,7 @@ def render(maj, projects, maintained):
             table.append(f"| {area} | {link(cell(f.stem), f)} | [rouvrir]({meta['session']}) | {meta.get('updated', '—')} |")
     home_rows = homes()
     if home_rows:
-        table += ["", "## Conversations Home", "", "| Area | Session Claude |", "|---|---|"]
+        table += ["", "## Home des areas", "", "| Area | Projet Claude |", "|---|---|"]
         for area, readme, url in home_rows:
             table.append(f"| {link(area, readme)} | [rouvrir]({url}) |")
     return "\n".join([

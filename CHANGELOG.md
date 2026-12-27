@@ -4,7 +4,7 @@ Les grandes étapes du modèle MyMemoryEngine, pour celles et ceux qui l'utilise
 
 ## 6.0 — Le vocabulaire des méthodes (2026-12-17)
 
-Versions 6.0.0, 6.0.21, 6.0.22, 6.0.24, 6.0.26, 6.0.27 et 6.0.28. La démo prend le vocabulaire de GTD et de Building a Second Brain, comme le moteur dont elle est tirée, et sa numérotation rejoint la sienne (d'où le saut de 1.1 à 6.0).
+Versions 6.0.0, 6.0.21, 6.0.22, 6.0.24, 6.0.26, 6.0.27, 6.0.28 et 6.0.30. La démo prend le vocabulaire de GTD et de Building a Second Brain, comme le moteur dont elle est tirée, et sa numérotation rejoint la sienne (d'où le saut de 1.1 à 6.0).
 
 **Nouveautés**
 - **Areas, projets, Main.** Une area par projet Claude (`areas/<Area>/`), un projet par conversation (`areas/<Area>/projects/`), et la conversation **Main** pour le tableau de bord `MAIN.md`. Les mots « domaine », « epic » et HOME disparaissent.
@@ -17,6 +17,8 @@ Versions 6.0.0, 6.0.21, 6.0.22, 6.0.24, 6.0.26, 6.0.27 et 6.0.28. La démo prend
 - **Revue hebdomadaire en deux temps** : préparation seule le samedi, puis cérémonie avec vous dans Main (`/memory-engine revue`).
 - **Veille quotidienne (option)** : skill `personal-monitoring`, au plus trois sujets par jour d'après vos projets en cours.
 - **Pratiques de référence** : `standard-gtd-practice` et `standard-second-brain-practice`, avec un Gap analysis à remplir pour votre propre pratique.
+- **Collecte de sources web** (6.0.30) : l'agent `source-collect` range dans `docs/resources/` les vidéos YouTube « À regarder plus tard », les articles Substack enregistrés et les pages web que vous donnez, avec un registre `sources/web/registry.md`, comme pour LinkedIn.
+- **Home d'une area** (6.0.29) : la Home est le projet Claude de l'area, pas une conversation précise ; champ `home` facultatif du Readme.
 - Chaque skill porte la version du moteur ; `sessions.py` signale un skill périmé.
 
 **6.0.21 — un moteur neutre et ses standards**

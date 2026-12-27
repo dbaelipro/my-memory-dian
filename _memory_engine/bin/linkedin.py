@@ -322,7 +322,10 @@ def tidy():
 def last():
     dates = [date for _, date, state in registre() if state == "importé"]
     for note in notes() + resource_notes():
-        m = re.search(r"^saved:\s*(\d{4}-\d{2}-\d{2})\s*$", frontmatter(note.read_text(encoding="utf-8")), re.M)
+        head = frontmatter(note.read_text(encoding="utf-8"))
+        if "source: linkedin" not in head:
+            continue  # une source rangée par la veille ou le collecteur web ne compte pas
+        m = re.search(r"^saved:\s*(\d{4}-\d{2}-\d{2})\s*$", head, re.M)
         if m:
             dates.append(m.group(1))
     if not dates:
@@ -330,7 +333,7 @@ def last():
         return 0
     latest = max(dates)
     days = (datetime.strptime(TODAY, "%Y-%m-%d") - datetime.strptime(latest, "%Y-%m-%d")).days
-    late = " : en retard, lancer l'agent linkedin-collect" if days > 7 else ""
+    late = " : en retard, lancer « collecte » depuis Main" if days > 7 else ""
     print(f"Dernière collecte : {latest}, il y a {days} jour(s){late}.")
     return 0
 

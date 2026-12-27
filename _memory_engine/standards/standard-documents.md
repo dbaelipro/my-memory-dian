@@ -2,8 +2,8 @@
 type: standard
 owner: user
 method: second-brain
-revision: 2
-updated: 2026-12-17
+revision: 3
+updated: 2026-12-25
 ---
 # Standard : écrire et ranger les documents d'une area
 
@@ -20,14 +20,15 @@ Que tout ce que l'area sait soit retrouvable, sans doublon, lisible par l'utilis
 5. **Resources** : `docs/resources/`, une fiche par source externe, texte et URL intacts, sans index ni résumé ; un projet qui s'en sert ajoute une couche.
 6. **Markdown ouvert** : une note par fichier, métadonnées en frontmatter, liens `[[Nom]]` sans chemin (sauf `[[areas/X/Readme|X]]`), aucune syntaxe propre à un outil.
 7. **Jamais de `|` dans une cellule de tableau** : un lien Markdown `[X](areas/X/Readme.md)` ; un `|` de texte s'écrit `\|`. `sessions.py` le vérifie.
-8. **Documents lourds dans le Drive partagé**, même chemin que dans le dépôt, jamais copiés ; liés depuis la section Documents de la fiche ; le Drive ne s'ouvre qu'au besoin.
+8. **Journal de bord d'une area** (sorties, séances, observations répétées) : un fichier JSON Lines `areas/<Area>/docs/Journal de bord <area>.jsonl`, **une entrée par ligne**, ajoutée en fin de fichier, jamais réécrite. Chaque ligne est un objet JSON avec les **champs communs** `Date` (AAAA-MM-JJ), `Type` (nature de l'entrée, propre à l'area) et `Résumé` (texte libre, long si besoin, dans une chaîne JSON), puis les **attributs propres à l'area** (valeur `null` quand inconnue). Exemple : `areas/PersonalTrips/docs/Journal de bord voyages.jsonl`. Le journal se lie depuis la section Documents de la fiche ; la synthèse qu'on en tire va dans un document markdown.
+9. **Documents lourds dans le Drive partagé**, même chemin que dans le dépôt, jamais copiés ; liés depuis la section Documents de la fiche ; le Drive ne s'ouvre qu'au besoin.
 
 ## Points clés
 - **Pas d'inbox pour ce qui passe par Claude** : on range à sa place. Raison : la capture se fait où l'on se trouve.
-- **Un dépôt de markdown seulement.** Raison : aucune migration vers un site de lecture.
+- **Un dépôt de textes ouverts** : markdown pour les notes, JSON Lines pour les journaux de bord, rien de binaire ni de propre à un outil. Raison : tout reste lisible sans outil et migrable vers un site de lecture.
 
 ## À quoi ressemble « bon »
-Un seul document par sujet, lié depuis sa fiche ; aucun fichier lourd dans le dépôt ; `sessions.py` ne signale rien.
+Un seul document par sujet, lié depuis sa fiche ; aucun fichier lourd dans le dépôt ; un journal de bord où chaque ligne est un objet JSON valide avec `Date`, `Type` et `Résumé` ; `sessions.py` ne signale rien.
 
 ## Cas
 - [[standard-repository-structure]].

@@ -35,18 +35,23 @@ Une **source** est un contenu écrit par quelqu'un d'autre, gardé pour ce qu'il
 | Source | Capture | Où vit le contenu | Note dans `docs/resources/` |
 |---|---|---|---|
 | Post LinkedIn | l'utilisateur enregistre le post ; collecte par l'agent `linkedin-collect` depuis Main | `docs/resources/` de l'area, écrit par la collecte | La note elle-même, texte source intact |
-| Page web, article, newsletter (Substack…) | l'utilisateur donne l'URL dans une conversation de l'area | Dans la note : texte de l'article, ou extraits si la page ne se lit pas en entier | Une note par page |
+| Article Substack | l'utilisateur l'enregistre (liste **Enregistré**) ou donne l'adresse ; collecte par l'agent `source-collect` depuis Main, mot « collecte » (voir `_memory_engine/agents/source-collect.md`) ; refuse doublon, texte altéré, article payant tronqué | `docs/resources/` de l'area, texte intégral en Markdown | La note elle-même, texte source intact (`type: source`, `source: substack`) |
+| Page web, article, newsletter (hors Substack) | l'utilisateur la met dans son dossier de favoris Chrome « <votre-memoire> » ou donne l'URL ; collecte par l'agent `source-collect` depuis Main, mot « collecte » | Dans la note : texte de l'article, ou extraits si la page ne se lit pas en entier (`complete: false`) | Une note par page |
 | Google Doc, Sheet, Slides | Lien donné par l'utilisateur ; lu par le connecteur Google Drive | Dans le Drive, jamais copié dans le dépôt | Fiche : lien, ce que c'est, pourquoi on le garde ; les couches s'ajoutent sur la fiche |
 | PDF, livre, document lourd ou « ne pas diffuser » | Fichier déposé dans le Drive partagé, au chemin `areas/<Area>/docs/` | Dans le Drive | Fiche : lien Drive, références (auteur, année, pages utiles) |
-| Vidéo, podcast, talk | URL | Chez l'hébergeur | Fiche : lien, durée, transcription ou notes si disponibles |
+| Vidéo YouTube | l'utilisateur l'enregistre dans sa liste de lecture « <votre-memoire> » ou donne l'URL ; collecte par l'agent `source-collect` depuis Main | Chez YouTube ; la transcription est dans la note | Note : lien, durée, description, transcription (repères `[mm:ss]`) |
+| Podcast, talk | URL | Chez l'hébergeur | Fiche : lien, durée, transcription ou notes si disponibles |
 
-**Frontmatter d'une note de source** : `type: source`, `source` (linkedin, web, gdoc, drive, video…), `url`, `title`, `author`, `date` (publication), `saved` (capture), `area`, et `id` pour LinkedIn. Un post LinkedIn garde son `type: linkedin-post`.
+**Frontmatter d'une note de source** : `type: source`, `source` (youtube, substack, web, gdoc, drive…), `complete` (texte entier ou non), `url`, `title`, `author`, `date` (publication), `saved` (capture), `area`, et `id` pour LinkedIn. Un post LinkedIn garde son `type: linkedin-post`.
 
 **Règles communes**
 - Une source, une area : celui où elle sert le plus. Un autre area y renvoie par un lien.
-- Avant d'écrire, chercher l'URL dans les `docs/resources/` de tous les areas (et le registre pour LinkedIn) : jamais de doublon.
-- Pas d'inbox : une source donnée dans une conversation est rangée tout de suite dans son area. Dans Main ou sans area clair, Claude demande l'area, puis range.
+- Avant d'écrire, chercher l'URL dans les `docs/resources/` de tous les areas (et le registre : `sources/linkedin/registry.md` pour LinkedIn, `sources/web/registry.md` pour le reste, `collect.py check <url>`) : jamais de doublon.
+- Pas d'inbox : une source donnée dans une conversation est rangée tout de suite dans son area. Dans Main ou sans area clair, Claude demande l'area, puis range. Une collecte (LinkedIn, web, YouTube, Substack) classe au plus évident sans demander, et l'utilisateur corrige après coup.
 - Pas de résumé à la capture, sauf si le projet en cours s'en sert tout de suite : alors une première couche.
+
+## Collecter un article Substack
+Une seule voie, comme pour toute source web : « collecte » dans Main, agent `source-collect` ; la méthode est dans `_memory_engine/agents/source-collect.md`. Un podcast : la transcription n'est pas dans le corps de l'article (seulement notes et liens).
 
 ## Consolidation progressive
 Chaque couche s'ajoute sur la note elle-même, seulement quand elle sert :

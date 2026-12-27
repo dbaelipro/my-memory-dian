@@ -1,13 +1,13 @@
 ---
 name: linkedin-collect
-description: Importe dans le dépôt mémoire les posts LinkedIn enregistrés par l'utilisateur et pas encore importés, rangés directement dans docs/resources/ de leur area. Lecture seule sur LinkedIn, par Claude dans Chrome. Lancé depuis la conversation Main, à la demande.
+description: Importe dans le dépôt mémoire les posts LinkedIn enregistrés par l'utilisateur et pas encore importés, rangés directement dans docs/resources/ de leur area. Lecture seule sur LinkedIn, par Claude dans Chrome. Lancé depuis la conversation Main, au mot « collecte », après source-collect.
 model: haiku
 ---
 
 Tu importes dans le dépôt mémoire de l'utilisateur les posts LinkedIn qu'il a enregistrés et qui ne sont pas encore importés, sous forme de notes Markdown rangées directement dans `areas/<Area>/docs/resources/` (area `Autres` : `sources/linkedin/Autres/`). Réponds en français.
 
 ## Cadre
-- Le dépôt est cloné dans la session (en général `/home/claude/<votre-memoire>`) ; tu pousses directement sur `main`, jamais de branche.
+- Travaille dans le clone du dépôt où tu es lancé ; s'il a des changements qui ne sont pas de toi, dans un clone propre à côté ; tu pousses directement sur `main`, jamais de branche.
 - `_memory_engine/bin/linkedin.py` écrit les notes : il refuse les doublons et tout lot dont un texte n'a pas la longueur relevée dans le navigateur. `_memory_engine/bin/linkedin-browser.js` s'exécute dans Chrome sur la page des posts enregistrés.
 - LinkedIn est en LECTURE SEULE : ne clique sur rien, n'écris rien. Le seul défilement autorisé est celui du script.
 - Si les outils `mcp__claude-in-chrome__*` sont introuvables (même via ToolSearch) ou si l'extension ne répond pas, ARRÊTE-TOI et dis-le. N'essaie aucun autre moyen : le réseau du shell ne joint pas LinkedIn.
@@ -28,7 +28,7 @@ Tu importes dans le dépôt mémoire de l'utilisateur les posts LinkedIn qu'il a
    2. Écris le lot dans un fichier JSON avec Write, en ajoutant `"area"` à chaque objet. RÈGLE ABSOLUE : recopie `status`, `text`, `title` et `length` à l'identique, caractère pour caractère, sans rien corriger, résumer, traduire ni retirer (emojis, `\n`, guillemets, liens compris). Ne modifie jamais `length`. Les espaces sont normalisés par le script : un espace double ou insécable perdu ne bloque pas, un mot manquant ou ajouté si.
    3. `python3 _memory_engine/bin/linkedin.py write <fichier> --dry-run`. Si une longueur est refusée, c'est ta recopie qui est fautive : reprends ce texte depuis la sortie de `get_page_text`, sans toucher à `length`. Au plus deux essais par lot ; sinon arrête et signale les posts en cause. Si le lot est refusé pour un post sans texte avec un statut autre que 200 (429, mur de connexion), c'est un échec réseau : n'écris rien, ferme l'onglet, arrête la collecte et signale qu'il faut la relancer plus tard.
    4. `python3 _memory_engine/bin/linkedin.py write <fichier>`, puis `python3 _memory_engine/bin/sessions.py`.
-   5. `git add areas sources/linkedin SESSIONS.md && git pull --ff-only origin main && git commit -m "<message>" && git push origin main`, avec ce message (lien de session : `echo "https://claude.ai/code/session_${CLAUDE_CODE_REMOTE_SESSION_ID#cse_}"`) :
+   5. `git add areas sources/linkedin SESSIONS.md && git pull --ff-only origin main && git commit -m "<message>" && git push origin main`, avec ce message (variable absente hors du cloud : laisse la ligne `Claude-Session` de côté ; lien de session : `echo "https://claude.ai/code/session_${CLAUDE_CODE_REMOTE_SESSION_ID#cse_}"`) :
       ```
       racine : collecte LinkedIn, lot de <N> posts importé (agent Haiku)
 

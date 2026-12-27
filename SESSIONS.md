@@ -1,6 +1,6 @@
 ---
 type: root
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 # Sessions
 
@@ -26,8 +26,8 @@ updated: 2026-12-22
 | MyCareer | [01-CV](areas/MyCareer/projects/01-CV.md) | [rouvrir](https://claude.ai/code/session_exemple01) | 2026-11-20 |
 | PersonalTrips | [01-Lisbonne2026](areas/PersonalTrips/projects/01-Lisbonne2026.md) | [rouvrir](https://claude.ai/code/session_exemple07) | 2026-05-20 |
 
-## Conversations Home
+## Home des areas
 
-| Area | Session Claude |
+| Area | Projet Claude |
 |---|---|
 | [MyCareer](areas/MyCareer/Readme.md) | [rouvrir](https://claude.ai/code/session_exemple08) |

@@ -18,7 +18,7 @@ Finir les projets un par un, chaque phase validée par l'utilisateur, la continu
 3. **`brainstorming`** : réunir le contexte, rédiger le brief. Sortie : l'utilisateur demande le lancement.
 4. **`organizing`** : état de l'area, projet actif, raison d'être, résultat visé et critères, prochaine action, check de cohérence. Sortie : tout validé par l'utilisateur.
 5. **`running`** : une grande étape à chaque décision ou résultat. Sortie : objectif atteint, ou arrêt demandé.
-6. **`closing`** : huit étapes d'apprentissage (succès, apprentissages, manques, raison d'être, Readme, récolte, outillage, décision). Sortie : `monitoring`, `cancelled` ou `brainstorming` (en attente).
+6. **`closing`** : huit étapes d'apprentissage (succès, apprentissages, manques, raison d'être, Readme, récolte, outillage, décision). Sortie : `monitoring` ou `cancelled` (un projet mis en attente reste en `brainstorming` sans closing).
 7. **`monitoring`** : petites évolutions, chacune validée avant son commit. **`cancelled`** : arrêt décidé, raison au Journal.
 
 ## Points clés

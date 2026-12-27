@@ -35,5 +35,5 @@ Rédiger le plan de préparation en trois parties.
 ## Bilan
 %% Ajouté à la session de closing. %%
 - **Mesure du succès** : critères, preuves et verdicts, en une ou deux lignes.
-- **Issue** : monitoring, cancelled ou brainstorming (mis en attente), décidée en toute dernière question du closing.
+- **Issue** : monitoring ou cancelled, décidée en toute dernière question du closing.
 - **Apprentissages et manques** : dans [[_memory_engine/model/example/Readme|Jardin]], sections Apprentissages et Manques.

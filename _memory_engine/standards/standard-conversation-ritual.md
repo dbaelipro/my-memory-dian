@@ -13,7 +13,7 @@ updated: 2026-12-17
 Qu'une conversation soit un incrément livré : claire, courte, et sans rien perdre si on l'abandonne.
 
 ## Étapes
-1. **Ouvrir le dépôt** avant de répondre sur le fond, et demander si la conversation est un projet (avec fiche) ou la Home de l'area, sans le deviner.
+1. **Ouvrir le dépôt** avant de répondre sur le fond, et demander si la conversation est un projet (avec fiche) ou une conversation sans projet dans la Home de l'area (le projet Claude de l'area), sans le deviner.
 2. **Une question à la fois**, avec où l'on en est (« point 1/9 »), après avoir présenté le contexte en un bloc. Vaut pour le lancement, le check de cohérence et le closing.
 3. **Faire sans attendre ce qui est évident et réversible** (fiche en `brainstorming`, documents de `docs/`, retours d'usage, messages, petites maintenances), puis résumer ; n'attendent l'utilisateur que les passages de phase, les choix qui changent son objectif et l'irréversible.
 4. **Rester sur la demande en cours** : un point hors sujet se note en une ligne, sans relance.
