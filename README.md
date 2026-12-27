@@ -231,6 +231,7 @@ Notez au fil de l'eau chaque endroit où vous hésitez, attendez ou devinez, pui
 
 ## Pour aller plus loin
 
+- [L'article](https://github.com/dbaelipro/my-memory-dian/blob/main/ARTICLE.md) : une interview par le moteur lui-même, pour comprendre pourquoi et comment il est né.
 - [Guide](_memory_engine/Guide.md) : comment ça marche, structure, architecture, extensions, limites.
 - [Conventions](_memory_engine/Conventions.md) : les règles, qui priment sur le skill.
 - [Notes de version](https://github.com/dbaelipro/my-memory-dian/blob/main/CHANGELOG.md) : les grandes étapes du modèle et comment passer de l'une à l'autre.
