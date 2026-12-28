@@ -1,7 +1,7 @@
 ---
 type: system
-version: 6.1.0
-updated: 2026-12-17
+version: 6.1.1
+updated: 2026-12-28
 ---
 # Conventions
 
@@ -30,16 +30,16 @@ Chaque geste du système a son standard, une page, avec son « bon » visible et
 3. **Ranger les connaissances** (Second Brain : `docs/`, resources, format ouvert, Drive) : [[standard-documents]]. Pour cadrer et rendre un deep research : [[standard-deep-research]].
 4. **Mener un projet** (GTD : fiche, phases, un projet actif par area, `weight`, Waiting For) : [[standard-project-lifecycle]].
 5. **Comprendre les méthodes** : [[standard-gtd-practice]] (GTD) et [[standard-second-brain-practice]] (Building a Second Brain) ; une area écrit la sienne dans son `docs/standards/` en partant d'elles.
-6. **Écrire un standard** (Lean : standardized work, PDCA) : [[standard-standard]].
+6. **Écrire un standard** (Lean : standardized work, PDCA) : [[standard-standard]]. Pour noter un projet ou un contenu : [[standard-perfection-game]].
 7. **Faire évoluer le système** (standard de Software Engineering : tout changement est commité dans le dépôt, version, CHANGELOG, déploiement des skills et agents, inner-sourcing) : [[standard-engine]].
 
 ## Versions des skills
 %% Chaque skill a sa propre version, indépendante de celle du moteur (6.1 : tous repartent à 1.0). Le moteur dit laquelle il attend ; `sessions.py` compare avec la ligne « Version du skill » de chaque `SKILL.md`. Un skill ne se redéploie que lorsque sa version change. Fusionner deux skills se décidera à l'usage, si cela a du sens. %%
-- `content-review` : 1.0
-- `memory-engine` : 1.0
+- `content-review` : 1.1
+- `memory-engine` : 1.1
 - `personal-monitoring` : 1.0
 - `second-brain` : 1.0
-- `validation` : 1.0
+- `validation` : 1.1
 
 ## Orchestration
 - **Réglages** : tout ce qui est propre à l'utilisateur (propriétaire, dépôt, langue, tâches planifiées, pratique) est dans `areas/MyMain/docs/settings.md`, seul fichier à remplacer pour un autre utilisateur. **Le moteur ne nomme jamais l'utilisateur** : il dit « l'utilisateur », ce qui rend la démo simple à mettre à jour (copie du moteur sans adaptation, hors `settings.md`).

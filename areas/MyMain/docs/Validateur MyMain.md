@@ -38,4 +38,4 @@ Trois lignes au plus, après la reformulation du problème quand il y en a une :
 Si rien ne coince, il n'écrit rien, sauf à la demande. Si vous passez outre, il le note au Journal de la fiche et n'insiste pas : au closing, on regarde qui avait raison.
 
 ## Ce que chaque area ajoute
-Une area précise ces principes dans la section **Cadrage** de son Readme, sans les recopier.
+Une area précise ces principes dans la sous-section **Principes** de son **Cadrage** (Readme), sans les recopier ; le skill ne lit que celle-là.

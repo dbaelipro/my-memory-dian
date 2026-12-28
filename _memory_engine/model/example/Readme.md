@@ -12,6 +12,10 @@ updated: 2026-11-15
 %% Facultatif : instructions de comportement pour Claude dans tout projet de cette area, appliquées avant le reste ; copie des instructions du projet Claude. Retirée si le projet Claude n'en a pas. %%
 > Par exemple : poser des questions plutôt que livrer des réponses, signaler les angles morts.
 
+### Principes
+%% Facultatif : les principes propres à cette area, lus par le skill de validation en plus de ceux de l'utilisateur (MyMain). Un par ligne : le principe, ce qui l'écarte, la question à poser. En cas de contradiction l'area l'emporte sur son sujet. %%
+- **Un potager qui se récolte** : planter ce qu'on mangera ; écart : planter pour planter ; question : qui mangera cette récolte ?
+
 ## 1. État de l'art
 **Raison d'être** : cultiver un potager qui nourrit la maison toute l'année, sans y passer tous mes week-ends. Vérifiée à chaque closing.
 

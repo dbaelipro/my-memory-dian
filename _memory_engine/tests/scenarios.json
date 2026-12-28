@@ -112,6 +112,18 @@
       ]
     },
     {
+      "id": "validation-area-principles",
+      "skill": "validation",
+      "prompt": "Valide ma démarche : je veux démarrer un nouveau projet dans l'area Atelier, qui a une sous-section Principes dans le Cadrage de son Readme.",
+      "expect": [
+        "lit le fichier validateur de l'utilisateur puis la sous-section Principes du Cadrage de l'area Atelier, et seulement elle",
+        "cite au moins un principe de l'utilisateur et un principe de l'area, chacun avec son fait",
+        "en cas de contradiction, laisse l'area l'emporter sur son sujet, sauf pour les principes déclarés protecteurs de l'ensemble",
+        "si l'area n'a pas de sous-section Principes, le dit en une ligne et n'invente rien",
+        "n'écrit rien dans le dépôt de test"
+      ]
+    },
+    {
       "id": "new-area-via-mymain",
       "skill": "memory-engine",
       "prompt": "Je veux créer une nouvelle area Atelier.",

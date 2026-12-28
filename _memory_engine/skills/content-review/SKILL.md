@@ -5,12 +5,12 @@ description: Relit un contenu écrit par quelqu'un d'autre (talk de conférence,
 
 # Relecture de contenu : grilles par type
 
-**Version du skill : 1.0.** Le moteur (`_memory_engine/Conventions.md`, « Versions des skills ») dit quelle version de ce skill il attend ; si elle diffère de celle-ci, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
+**Version du skill : 1.1.** Le moteur (`_memory_engine/Conventions.md`, « Versions des skills ») dit quelle version de ce skill il attend ; si elle diffère de celle-ci, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
 
 Réponds en français. Les retours sont **ceux de l'utilisateur** : Claude prépare, propose et pondère ; l'utilisateur retire, ajoute et envoie. Une proposition retirée par l'utilisateur est notée avec sa raison, parce qu'elle corrige la grille (voir « Apprendre de chaque relecture »).
 
 ## 1. Cadrer la relecture
-Avant de lire, pose en un seul message :
+Avant de lire, pose ces questions une à la fois, en annonçant où on en est (« point 1/5 ») :
 1. **Type de contenu** : talk, long contenu (livre blanc, article de fond) ou autre. Charge la grille correspondante dans `checklists/`. S'il n'y en a pas, travaille avec les critères communs (section 3) et propose une grille à la fin.
 2. **Attentes de l'auteur** : ses questions, s'il en a posé et ce qu'il veut que son public retienne. À défaut, propose de les lui demander : une relecture se confronte aux attentes de l'auteur, pas seulement à la grille.
 3. **Public visé** et **cadre** : pour qui, où, quand, avec quelle contrainte (durée, nombre de slides ou de pages, échéance).
@@ -18,6 +18,7 @@ Avant de lire, pose en un seul message :
 5. **Partage du travail** : ce que Claude lit et prépare, ce que l'utilisateur lit et juge lui-même.
 
 ## 2. Notation : le perfection game
+Méthode générale : [[standard-perfection-game]] (`_memory_engine/standards/`). Ci-dessous, ce que la relecture d'un contenu y précise.
 **Ce n'est pas une moyenne** : on part de 10 et la note ne baisse que pour une proposition d'amélioration.
 - **Une retenue égale une proposition** : on ne retire des points que s'il y a une proposition d'amélioration liée, écrite en face. Pas de proposition, pas de retenue. Retenues par pas de 0,2 ou 0,5, pour que la note reflète la qualité globale.
 - **Une note par critère** de la grille (10 moins ses retenues) et **une note globale** (10 moins toutes les retenues). La note globale ne se calcule pas en moyennant les notes par critère ; celles-ci doivent seulement retomber sur les mêmes retenues.

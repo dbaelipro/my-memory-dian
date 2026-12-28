@@ -25,7 +25,7 @@ Lancer une recherche dont l'utilisateur se servira, parce que la question est la
    - **Enjeux de l'area** : ce que l'utilisateur comprendra mieux de son area, même si rien ne change.
    - **Hors périmètre** : ce qu'on n'essaie pas de résoudre.
 3. **Passer le brief au grill** (skill `grilling`) : répondre soi-même à ce que le dépôt établit, avec le renvoi ; ne poser à l'utilisateur que les choix qui restent.
-4. **Passer le brief au validateur** (skill `validation-demarche`) : avis en tête du brief. « À retravailler » : on ne lance pas.
+4. **Passer le brief au validateur** (skill `validation`) : avis en tête du brief. « À préciser » ou « attention » : le régler avec l'utilisateur avant de lancer.
 5. **Lancer après l'accord** de l'utilisateur sur le brief.
 6. **Vérifier** à la source chaque chiffre et chaque nom qui porte une conclusion ; retirer ou signaler le reste.
 7. **Rendre** : titre en question, réponse en bref, carte des alternatives, retours d'expérience, incohérences, pistes. Une piste au plus est proposée comme essai.

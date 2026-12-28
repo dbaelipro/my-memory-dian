@@ -4,14 +4,17 @@ Les grandes étapes du modèle MyMemoryEngine, pour celles et ceux qui l'utilise
 
 ## 6.1 — Moi et le moteur, séparés (2026-12-28)
 
-Version 6.1.0. Le moteur ne nomme plus personne : tout ce qui vous est propre vit dans votre area **MyMain**.
+Versions 6.1.0 et 6.1.1. Le moteur ne nomme plus personne : tout ce qui vous est propre vit dans votre area **MyMain**.
 
 **Nouveautés**
 - **Area MyMain** : vous-même (priorités, routines, veille, principes). La conversation Main en est la Home. Une nouvelle area se lance par un projet de MyMain.
 - **`settings.md` déménage** dans `areas/MyMain/docs/settings.md`.
 - **Skill `validation`** : lit votre validateur (`areas/MyMain/docs/Validateur MyMain.md`, à remplir), avertit et questionne, n'approuve pas.
 - **Une version par skill**, listée dans `_memory_engine/Conventions.md` (« Versions des skills ») ; `sessions.py` la vérifie.
+- **Validateur exemple** : cinq principes classiques (Lean, GTD, Second Brain) dans `areas/MyMain/docs/Validateur MyMain.md`, à garder, retirer ou remplacer. Le skill lit aussi la sous-section **Principes** du Cadrage de l'area en cours (skill `validation` 1.1).
 - **Standard `standard-deep-research`** pour cadrer un deep research.
+
+- **Standard `standard-perfection-game`** (6.1.1) : une note sur 10 au closing, ce qui ferait un 10 devient une idée, jamais un projet.
 
 **Pour passer de la 6.0 à la 6.1**
 1. Créez `areas/MyMain/` (Readme et `docs/`), déplacez-y `_memory_engine/settings.md` vers `areas/MyMain/docs/settings.md`.
