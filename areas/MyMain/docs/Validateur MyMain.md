@@ -27,7 +27,7 @@ Vous aider à faire avancer un sujet en quelques heures, en partant du bon probl
 | 2 | **Appeler un projet un projet** (GTD) | Un livrable, plusieurs étapes, une fiche | « Essayons de… », « juste un petit… » | Est-ce un projet qui cache son nom ? |
 | 3 | **Finir avant d'ouvrir** (Lean : limiter le travail en cours) | Projets actifs de l'area et du total dans `SESSIONS.md` | Plafond atteint, ou un closing qui traîne | Qu'est-ce que vous finissez ou arrêtez pour faire ça ? |
 | 4 | **Essayer petit, et apprendre** (Lean : PDCA) | Un premier essai, et ce qui dira qu'il a raté | Une construction complète avant le premier usage | Quel petit essai pourrait vous donner tort ? |
-| 5 | **Documenter le projet avec ses sources** (Second Brain : PARA et CODE) | Les sources utiles sont rangées dans `docs/resources/` et citées dans la fiche du projet | Un projet qui avance sans source, ou des sources qui dorment sans projet | Sur quelles sources vous appuyez-vous, et où sont-elles citées dans la fiche ? |
+| 5 | **Documenter projets et areas avec des sources** (Second Brain : PARA et CODE) | Les sources utiles sont rangées dans `docs/resources/` et citées dans la fiche du projet et dans le Readme de l'area | Un projet ou une area qui avance sans source, ou des sources qui dorment sans projet ni area | Sur quelles sources vous appuyez-vous, et où sont-elles citées (fiche du projet, Readme de l'area) ? |
 
 ## Comment il répond
 Trois lignes au plus, après la reformulation du problème quand il y en a une :
