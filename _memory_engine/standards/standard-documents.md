@@ -2,8 +2,8 @@
 type: standard
 owner: user
 method: second-brain
-revision: 3
-updated: 2026-12-25
+revision: 4
+updated: 2026-12-27
 ---
 # Standard : écrire et ranger les documents d'une area
 
@@ -15,7 +15,7 @@ Que tout ce que l'area sait soit retrouvable, sans doublon, lisible par l'utilis
 ## Étapes
 1. **Écrire dans `docs/` sans validation de phase** dès que la fiche existe, puis commiter et signaler en une ligne. Raison : `docs/` est la mémoire de l'area.
 2. **Jamais de doublon** : enrichir le document existant ; lier chaque document produit depuis la section **Documents** de la fiche.
-3. **Frontmatter** d'un document de Claude : `type: doc`, `area`, `updated`, `verified` pour les faits qui vieillissent, `tags` facultatif. Les documents bruts restent tels quels.
+3. **Frontmatter** d'un document de Claude : `type: doc`, `area`, `updated`, `verified` pour les faits qui vieillissent, `tags` facultatif. Les documents bruts restent tels quels. **Provenance** (facultative, pour un document qui énonce des faits) : `source` (lien, fichier de `docs/resources/` ou conversation), `recorded_by` (`user` ou `claude`), `status` (`verified-by-human`, `inferred`, `unverified`, ou `draft` pour une ébauche), `valid_to` (AAAA-MM-JJ, quand un fait cesse d'être vrai) et `supersedes` (note remplacée). Un fait écrit par Claude sans source reste `unverified` et ne se cite pas comme un fait ; les sources brutes ne se modifient jamais ; un fait faux reçoit `valid_to`, on ne l'efface pas. `sessions.py` vérifie les valeurs de `status` et les dates.
 4. **Standards et pratiques** dans `docs/standards/` ([[standard-standard]], [[standard-gtd-practice]], [[standard-second-brain-practice]]) : on part d'elles au lieu de réinventer la roue.
 5. **Resources** : `docs/resources/`, une fiche par source externe, texte et URL intacts, sans index ni résumé ; un projet qui s'en sert ajoute une couche.
 6. **Markdown ouvert** : une note par fichier, métadonnées en frontmatter, liens `[[Nom]]` sans chemin (sauf `[[areas/X/Readme|X]]`), aucune syntaxe propre à un outil.

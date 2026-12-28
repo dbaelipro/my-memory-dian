@@ -76,7 +76,7 @@ REVUE.md                   revue hebdomadaire : préparée le samedi, puis cér�
 CLAUDE.md                  contrat court, lu par Claude à chaque session
 _memory_engine/            le moteur : rien de votre contenu
   Conventions.md           les principes et le renvoi vers chaque standard ; elles priment sur le skill
-  settings.md              vos réglages : propriétaire, dépôt, langue, tâches ; seul fichier personnel du moteur
+  (areas/MyMain/docs/settings.md : vos réglages : propriétaire, dépôt, langue, tâches ; le moteur ne contient plus rien de personnel)
   Guide.md                 ce guide
   CHANGELOG.md             historique des versions du moteur
   skills/memory-engine/    source du skill principal, à installer sur votre compte Claude

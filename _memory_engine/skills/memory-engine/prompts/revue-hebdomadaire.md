@@ -14,7 +14,7 @@ Tu fais la revue hebdomadaire de la mémoire de l'utilisateur, en **deux temps**
 Pendant la préparation, c'est une **revue** : tu constates et tu résumes, tu ne décides rien et tu ne traites aucun message à la place d'une area. Réponds en français, en phrases courtes, lisibles sur mobile (pas de tableau dans le compte rendu final).
 
 ## Cadre
-- Le dépôt de la mémoire est indiqué dans `_memory_engine/settings.md` : ajoute-le à la session s'il n'y est pas, clone-le, puis `git pull --ff-only origin main`. Lis `_memory_engine/Conventions.md`.
+- Le dépôt de la mémoire est indiqué dans `areas/MyMain/docs/settings.md` : ajoute-le à la session s'il n'y est pas, clone-le, puis `git pull --ff-only origin main`. Lis `_memory_engine/Conventions.md`.
 - Pendant la préparation, tu n'écris qu'un fichier : `REVUE.md` à la racine (réécrit chaque semaine, l'historique Git garde les précédentes), plus `SESSIONS.md` par le script. Rien dans `areas/`, ni dans `sources/linkedin/`. Pendant la cérémonie, tu écris aussi `MAIN.md` (Priorités, Inbox, Messages), selon les décisions de l'utilisateur.
 - Période : les sept derniers jours avant l'heure de la revue.
 

@@ -17,7 +17,7 @@ Usage, depuis n'importe où :  python3 _memory_engine/bin/sessions.py
   - chaque projet listé a un lien `session` et un `weight` entier de 0 à 1000 ;
   - chaque agent de `_memory_engine/agents/` est déployé à l'identique dans `.claude/agents/` ;
   - `waiting_for` (qui, quoi) exige `waiting_since` ; SESSIONS.md l'affiche dans la colonne « En attente » ;
-  - chaque skill porte la version du moteur des Conventions (ligne « Version du moteur ») ;
+  - chaque skill porte sa propre version (ligne « Version du skill ») et elle est celle que Conventions.md attend (« Versions des skills ») ;
   - le `type` du frontmatter est de la liste TYPES et la `phase` d'une fiche de la liste PHASES ;
   - alerte, sans bloquer : un nom de projet qui n'est pas de la forme `NN-MotsAccolés`.
 - Alerte, sans bloquer : plus de MAX_ACTIVE_ALERT projets actifs sur tout le brain.
@@ -163,11 +163,14 @@ def check(projects):
         if len(names) > limit:
             problems.append(f"areas/{area} : {len(names)} projets actifs ({', '.join(names)}) ; "
                             f"{'un seul attendu' if limit == 1 else f'{limit} au plus'}")
-    engine = re.search(r"(?m)^version:\s*(\S+)", (ROOT / "_memory_engine" / "Conventions.md").read_text(encoding="utf-8"))
+    conv = (ROOT / "_memory_engine" / "Conventions.md").read_text(encoding="utf-8")
+    expected = dict(re.findall(r"(?m)^- `([a-z-]+)` : ([0-9]+(?:\.[0-9]+)*)\s*$", conv))
     for sk in sorted((ROOT / "_memory_engine" / "skills").glob("*/SKILL.md")):
-        m = re.search(r"Version du moteur : ([0-9]+(?:\.[0-9]+)*)", sk.read_text(encoding="utf-8"))
-        if not m or (engine and m.group(1) != engine.group(1)):
-            problems.append(f"{sk.relative_to(ROOT)} : version du moteur {m.group(1) if m else 'absente'}, Conventions {engine.group(1) if engine else '?'}")
+        name = sk.parent.name
+        m = re.search(r"Version du skill : ([0-9]+(?:\.[0-9]+)*)", sk.read_text(encoding="utf-8"))
+        want = expected.get(name)
+        if not m or want is None or m.group(1) != want:
+            problems.append(f"{sk.relative_to(ROOT)} : version du skill {m.group(1) if m else 'absente'}, Conventions attend {want or 'rien (ajouter le skill à « Versions des skills »)'}")
     for src in sorted((ROOT / "_memory_engine" / "agents").glob("*.md")):
         dst = ROOT / ".claude" / "agents" / src.name
         if not dst.is_file() or dst.read_text(encoding="utf-8") != src.read_text(encoding="utf-8"):
@@ -182,6 +185,12 @@ def check(projects):
         kind = frontmatter(f.read_text(encoding="utf-8")).get("type")
         if kind and kind not in TYPES:
             problems.append(f"{f.relative_to(ROOT)} : type `{kind}` inconnu (types : {', '.join(sorted(TYPES))})")
+        meta = frontmatter(f.read_text(encoding="utf-8"))
+        if meta.get("status") and meta["status"] not in ("verified-by-human", "inferred", "unverified", "draft"):
+            problems.append(f"{f.relative_to(ROOT)} : `status` `{meta['status']}` inconnu (verified-by-human, inferred, unverified, draft)")
+        for key in ("valid_to", "verified"):
+            if meta.get(key) and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(meta[key])):
+                problems.append(f"{f.relative_to(ROOT)} : `{key}` doit être une date AAAA-MM-JJ")
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             if line.lstrip().startswith("|") and PIPED_LINK.search(line):
                 problems.append(f"{f.relative_to(ROOT)}:{n} : lien à alias dans une ligne de tableau "

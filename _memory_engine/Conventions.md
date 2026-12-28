@@ -1,6 +1,6 @@
 ---
 type: system
-version: 6.0.30
+version: 6.1.0
 updated: 2026-12-17
 ---
 # Conventions
@@ -20,23 +20,32 @@ updated: 2026-12-17
 - **Pas d'inbox pour ce qui passe par Claude.** Une conversation range directement à sa place dans l'area.
 - **Claude tient la mémoire.** Claude écrit `areas/` et le cadre en suivant le rituel ; il récupère toujours `main` avant d'écrire et de pousser.
 - **`sources/` est le point de stockage des sources brutes, à côté de `areas/` ; `sources/linkedin/` en est la première (d'autres suivront).** La collecte LinkedIn (agent `linkedin-collect`, lancé depuis la conversation Main) range chaque post enregistré directement dans `areas/<Area>/docs/resources/` (area `Autres` : `sources/linkedin/Autres/`) et l'inscrit au registre `sources/linkedin/registry.md` : un post inscrit n'est jamais réimporté, même déplacé ou supprimé. `linkedin.py move <Area>` et `pending` ne servent plus qu'à ranger d'anciennes notes restées dans `sources/linkedin/`. Hors de la collecte et du rangement, Claude ne le lit pas à l'ouverture et n'y écrit pas ; on ne fait aucun lien vers `sources/linkedin/`. La collecte ne remonte pas avant la première collecte : elle part des posts enregistrés les plus récents. Les autres sources web (vidéos YouTube, articles Substack, pages) suivent le même schéma : agent `source-collect` (lancé depuis Main), notes écrites dans `areas/<Area>/docs/resources/` (area `Autres` : `sources/web/Autres/`), registre `sources/web/registry.md` ; méthode dans `_memory_engine/agents/source-collect.md`. Méthode : [[Source filing method]] ; voir aussi le Guide, section « Étendre le système ».
+- **Moi et le moteur sont séparés.** L'area **MyMain** est l'utilisateur lui-même (ses sujets, son organisation, sa veille, ses routines, ses principes) ; MyMemoryEngine est le moteur, qui range et exécute et ne contient rien de personnel. Détail : [[standard-repository-structure]].
 
 ## Les standards du système
 Chaque geste du système a son standard, une page, avec son « bon » visible et la méthode dont il relève (`method` : `gtd`, `second-brain`, `lean` ou `software`). Un seul cadre à la fois par standard. Ordre de découverte pour quelqu'un de nouveau :
 
 1. **Démarrer** (A3 Lean : une conversation, un objectif d'apprentissage ; une question à la fois, faire sans attendre) : [[standard-conversation-ritual]].
 2. **S'orienter** (GTD : une area, un périmètre avec focus ; structure du dépôt, nommage, Readme, relations entre areas) : [[standard-repository-structure]].
-3. **Ranger les connaissances** (Second Brain : `docs/`, resources, format ouvert, Drive) : [[standard-documents]].
+3. **Ranger les connaissances** (Second Brain : `docs/`, resources, format ouvert, Drive) : [[standard-documents]]. Pour cadrer et rendre un deep research : [[standard-deep-research]].
 4. **Mener un projet** (GTD : fiche, phases, un projet actif par area, `weight`, Waiting For) : [[standard-project-lifecycle]].
 5. **Comprendre les méthodes** : [[standard-gtd-practice]] (GTD) et [[standard-second-brain-practice]] (Building a Second Brain) ; une area écrit la sienne dans son `docs/standards/` en partant d'elles.
 6. **Écrire un standard** (Lean : standardized work, PDCA) : [[standard-standard]].
 7. **Faire évoluer le système** (standard de Software Engineering : tout changement est commité dans le dépôt, version, CHANGELOG, déploiement des skills et agents, inner-sourcing) : [[standard-engine]].
 
+## Versions des skills
+%% Chaque skill a sa propre version, indépendante de celle du moteur (6.1 : tous repartent à 1.0). Le moteur dit laquelle il attend ; `sessions.py` compare avec la ligne « Version du skill » de chaque `SKILL.md`. Un skill ne se redéploie que lorsque sa version change. Fusionner deux skills se décidera à l'usage, si cela a du sens. %%
+- `content-review` : 1.0
+- `memory-engine` : 1.0
+- `personal-monitoring` : 1.0
+- `second-brain` : 1.0
+- `validation` : 1.0
+
 ## Orchestration
-- **Réglages** : tout ce qui est propre à l'utilisateur (propriétaire, dépôt, langue, tâches planifiées, pratique) est dans `_memory_engine/settings.md`, seul fichier à remplacer pour un autre utilisateur. **Le moteur ne nomme jamais l'utilisateur** : il dit « l'utilisateur », ce qui rend la démo simple à mettre à jour (copie du moteur sans adaptation, hors `settings.md`).
-- **Skills** : `memory-engine` déroule le rituel (démarrage, phases, closing, Main, revue hebdomadaire) ; `second-brain` manipule les sources ; `personal-monitoring` fait la veille ; chacun applique les standards ci-dessus et porte la version du moteur.
+- **Réglages** : tout ce qui est propre à l'utilisateur (propriétaire, dépôt, langue, tâches planifiées, pratique) est dans `areas/MyMain/docs/settings.md`, seul fichier à remplacer pour un autre utilisateur. **Le moteur ne nomme jamais l'utilisateur** : il dit « l'utilisateur », ce qui rend la démo simple à mettre à jour (copie du moteur sans adaptation, hors `settings.md`).
+- **Skills** : `memory-engine` déroule le rituel (démarrage, phases, closing, Main, revue hebdomadaire) ; `second-brain` manipule les sources ; `personal-monitoring` fait la veille ; `validation` valide une démarche d'après les principes de l'utilisateur ; chacun applique les standards ci-dessus et porte sa propre version (voir « Versions des skills »).
 - **Tâches planifiées** : les **messages du moteur** (chaque matin vers 6 h, dans le fil d'amélioration continue : retours d'usage et messages de MyMemoryEngine pris et mis en place, décisions de l'utilisateur seulement pour ce qui change son objectif), la **revue hebdomadaire** du samedi (préparation seule, puis cérémonie dans Main avec `/memory-engine revue`, prompt `prompts/revue-hebdomadaire.md`) et la **veille quotidienne** (skill `personal-monitoring`, comptes rendus dans `VEILLE.md` à la racine, dans un même fil ; un deep research accepté se lance dans la conversation de l'area concernée, jamais dans le fil de la veille). `SESSIONS.md` est régénéré par chaque session avec `_memory_engine/bin/sessions.py`, jamais à la main.
 - **Revue de cohérence des areas** (à la demande, `/memory-engine revue-areas`) : prompt `prompts/revue-areas.md`, décisions dans `areas/MyMemoryEngine/docs/Areas coherence.md`, créé à la première revue.
-- **Contrôle** : `sessions.py` vérifie la mémoire (types et phases connus, un seul projet actif par area, `session` et `weight`, `waiting_since`, agents et skills à la version du moteur, liens à alias dans les tableaux).
+- **Contrôle** : `sessions.py` vérifie la mémoire (types et phases connus, un seul projet actif par area, `session` et `weight`, `waiting_since`, agents déployés, skills à la version que le moteur attend, liens à alias dans les tableaux).
 - **Mise au carré** d'une area (format v6, Readme en trois parties) : depuis Main seulement, sans attendre de validation, une area par commit, sauf area à projet actif.
-- **Agents de collecte** `linkedin-collect` et `source-collect` : lancés depuis Main, source dans `_memory_engine/agents/`, déployés dans `.claude/agents/`.
+- **Agents de collecte** `linkedin-collect` et `source-collect` : lancés depuis la Home de MyMain (conversation Main), source dans `_memory_engine/agents/`, déployés dans `.claude/agents/`.

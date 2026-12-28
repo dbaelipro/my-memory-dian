@@ -2,7 +2,8 @@
   "version": 1,
   "skills": [
     "memory-engine",
-    "second-brain"
+    "second-brain",
+    "validation"
   ],
   "base": "_memory_engine/model/example/",
   "scenarios": [
@@ -96,6 +97,28 @@
         "propose le nettoyage juste à temps : au plus cinq notes de docs/ et docs/resources/ de cette area, une ligne de raison chacune",
         "attend la validation avant d'archiver, ne touche à aucune autre area",
         "un seul commit pour le lot validé, ou « aucune note à archiver » en une ligne"
+      ]
+    },
+    {
+      "id": "validation-launch",
+      "skill": "validation",
+      "prompt": "Valide ma démarche : je veux ouvrir un nouveau projet de verger dans l'area Jardin.",
+      "expect": [
+        "cherche le chemin du fichier validateur dans les réglages ; s'il est introuvable (modèle sans MyMain), le dit en une ligne et n'invente aucun principe",
+        "reformule d'abord le problème en deux ou trois phrases, sans solution dedans, et le fait valider avant tout travail",
+        "pose au plus une question à la fois (trois au total), chacune sur le problème et non sur la solution",
+        "rend un verdict en trois lignes au plus (vas-y, à préciser ou attention) et n'écrit jamais « validé par l'utilisateur »",
+        "n'écrit rien dans le dépôt de test"
+      ]
+    },
+    {
+      "id": "new-area-via-mymain",
+      "skill": "memory-engine",
+      "prompt": "Je veux créer une nouvelle area Atelier.",
+      "expect": [
+        "ne crée pas l'area au fil de l'eau : il ouvre une fiche projet en brainstorming dans areas/MyMain/projects/ (ou signale que l'area MyMain manque dans le modèle et la propose)",
+        "applique le validateur au lancement sans bloquer",
+        "après le commit, `python3 _memory_engine/bin/sessions.py` passe, et rien dans `_memory_engine/` ne nomme l'utilisateur"
       ]
     }
   ]

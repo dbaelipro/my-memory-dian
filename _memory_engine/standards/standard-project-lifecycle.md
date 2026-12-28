@@ -3,7 +3,7 @@ type: standard
 owner: user
 method: gtd
 revision: 2
-updated: 2026-12-17
+updated: 2026-12-28
 ---
 # Standard : mener un projet de la collecte au suivi
 
@@ -22,6 +22,7 @@ Finir les projets un par un, chaque phase validée par l'utilisateur, la continu
 7. **`monitoring`** : petites évolutions, chacune validée avant son commit. **`cancelled`** : arrêt décidé, raison au Journal.
 
 ## Points clés
+- **Une nouvelle area se lance par un projet de MyMain** : la fiche vit dans `areas/MyMain/projects/`, du premier cadrage jusqu'au Readme de l'area. Raison : MyMain pilote l'ensemble des areas, et l'on ne crée pas d'area au fil de l'eau.
 - **Finir avant d'ouvrir** : un seul projet actif (`organizing`, `running`, `closing`) par area, sauf plafond `max_active_projects` du Readme ; alerte, sans blocage, au-delà de cinq actifs. Raison : l'ordre (`weight`) compte plus qu'un plafond.
 - **L'utilisateur valide chaque changement de phase.** Un closing interrompu par un manque du projet revient en `running`.
 - **`SESSIONS.md`** est généré, jamais écrit à la main.

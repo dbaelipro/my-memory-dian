@@ -1,6 +1,6 @@
 ---
 type: system
-updated: 2026-12-17
+updated: 2026-12-28
 ---
 # CHANGELOG
 
@@ -8,6 +8,7 @@ updated: 2026-12-17
 
 | Version | Date | Changement |
 |---|---|---|
+| 6.1.0 | 2026-12-28 | Synchronisé sur le moteur source 6.1.0 : le moteur ne contient plus rien de personnel. Votre part est dans l'area **MyMain** (votre pilotage, vos routines, vos principes) ; `settings.md` y passe (`areas/MyMain/docs/settings.md`). Nouveau skill `validation` (il lit votre validateur, avertit et questionne, n'approuve pas). Chaque skill porte sa propre version, listée dans Conventions (« Versions des skills »), le moteur dit laquelle il attend. Toute nouvelle area passe par un projet de MyMain. Standard `standard-deep-research`. |
 | 6.0.30 | 2026-12-27 | Synchronisé sur le moteur source 6.0.30 (6.0.29 comprise) : la Home d'une area est son projet Claude (champ `home` facultatif, « Home des areas » dans `SESSIONS.md`) ; le closing n'a que deux issues, `monitoring` et `cancelled` ; un `session` périmé est remplacé et signalé ; collecteur web `source-collect` (vidéos YouTube, articles Substack, pages) avec son registre `sources/web/registry.md` ; tests `test_collect.py` ; prompt de la veille dans le skill `personal-monitoring`. |
 | 6.0.28 | 2026-12-22 | Synchronisé sur le moteur source 6.0.28 : une seule définition de l'area (responsabilité durable hors emploi), reprise par le README ; modèle d'area parlant (Jardin, trois projets et un document) ; `SESSIONS.md` montre l'état des projets actifs et met à part ceux en brainstorming ; mise au carré depuis Main ; `personal-monitoring` lu dans le dépôt, sans déploiement, avec son compte rendu `VEILLE.md` |
 | 6.0.27 | 2026-12-18 | Synchronisé sur le moteur source 6.0.27 : `second-brain` gagne « Archiver » (`docs/archives/`, `git mv`, liens corrigés, jamais de suppression) et le « Nettoyage juste à temps » au lancement d'un projet (au plus cinq notes de son area) ; deux scénarios de test en plus (9) |

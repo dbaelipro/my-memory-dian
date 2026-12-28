@@ -2,6 +2,24 @@
 
 Les grandes étapes du modèle MyMemoryEngine, pour celles et ceux qui l'utilisent. Le détail version par version, correctifs compris, est dans [`_memory_engine/CHANGELOG.md`](_memory_engine/CHANGELOG.md). Pour mettre votre mémoire à jour, voir [Mettre à jour le moteur](README.md#mettre-à-jour-le-moteur).
 
+## 6.1 — Moi et le moteur, séparés (2026-12-28)
+
+Version 6.1.0. Le moteur ne nomme plus personne : tout ce qui vous est propre vit dans votre area **MyMain**.
+
+**Nouveautés**
+- **Area MyMain** : vous-même (priorités, routines, veille, principes). La conversation Main en est la Home. Une nouvelle area se lance par un projet de MyMain.
+- **`settings.md` déménage** dans `areas/MyMain/docs/settings.md`.
+- **Skill `validation`** : lit votre validateur (`areas/MyMain/docs/Validateur MyMain.md`, à remplir), avertit et questionne, n'approuve pas.
+- **Une version par skill**, listée dans `_memory_engine/Conventions.md` (« Versions des skills ») ; `sessions.py` la vérifie.
+- **Standard `standard-deep-research`** pour cadrer un deep research.
+
+**Pour passer de la 6.0 à la 6.1**
+1. Créez `areas/MyMain/` (Readme et `docs/`), déplacez-y `_memory_engine/settings.md` vers `areas/MyMain/docs/settings.md`.
+2. Ajoutez le fichier `Validateur MyMain.md` (modèle fourni) et la ligne **Validator** dans les réglages.
+3. Remplacez `_memory_engine/` par celui de la 6.1 et redéployez les skills (`memory-engine`, `second-brain`, `validation` nouveau, `personal-monitoring`, `content-review`).
+4. Corrigez les références à `_memory_engine/settings.md` (README, MAIN.md).
+5. Lancez `python3 _memory_engine/bin/sessions.py`.
+
 ## 6.0 — Le vocabulaire des méthodes (2026-12-17)
 
 Versions 6.0.0, 6.0.21, 6.0.22, 6.0.24, 6.0.26, 6.0.27, 6.0.28 et 6.0.30. La démo prend le vocabulaire de GTD et de Building a Second Brain, comme le moteur dont elle est tirée, et sa numérotation rejoint la sienne (d'où le saut de 1.1 à 6.0).

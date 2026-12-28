@@ -80,7 +80,7 @@ Chaque standard relève d'une seule méthode (champ `method` de son en-tête) :
 | [standard-standard](_memory_engine/standards/standard-standard.md) | | | Standardized work, kaizen, PDCA | |
 | [standard-engine](_memory_engine/standards/standard-engine.md) | | | | Tout changement commité, versionnement, CHANGELOG |
 
-Tout ce qui vous est propre (propriétaire, dépôt, langue, tâches planifiées) est dans un seul fichier, [`_memory_engine/settings.md`](_memory_engine/settings.md).
+Tout ce qui vous est propre (propriétaire, dépôt, langue, tâches planifiées) est dans un seul fichier, [`areas/MyMain/docs/settings.md`](areas/MyMain/docs/settings.md), dans votre area MyMain.
 
 ## La mémoire en un coup d'œil
 

@@ -1,6 +1,6 @@
 ---
 type: system
-updated: 2026-12-18
+updated: 2026-12-28
 ---
 # Test suite : un prompt pour rejouer tous les scénarios
 

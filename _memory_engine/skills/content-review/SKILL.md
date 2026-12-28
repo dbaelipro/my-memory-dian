@@ -5,7 +5,7 @@ description: Relit un contenu écrit par quelqu'un d'autre (talk de conférence,
 
 # Relecture de contenu : grilles par type
 
-**Version du moteur : 6.0.30** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
+**Version du skill : 1.0.** Le moteur (`_memory_engine/Conventions.md`, « Versions des skills ») dit quelle version de ce skill il attend ; si elle diffère de celle-ci, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
 
 Réponds en français. Les retours sont **ceux de l'utilisateur** : Claude prépare, propose et pondère ; l'utilisateur retire, ajoute et envoie. Une proposition retirée par l'utilisateur est notée avec sa raison, parce qu'elle corrige la grille (voir « Apprendre de chaque relecture »).
 

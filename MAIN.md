@@ -15,7 +15,7 @@
 
 ## Réglages personnels
 <!-- Tout ce qui vous est propre dans le moteur est dans un seul fichier : remplacez-le à l'installation, le reste se met à jour sans adaptation. -->
-- [settings](_memory_engine/settings.md) : propriétaire, dépôt, langue, skills, tâches planifiées.
+- [settings](areas/MyMain/docs/settings.md) : propriétaire, dépôt, langue, skills, tâches planifiées.
 - Votre pratique des méthodes : les Gap analysis de [standard-gtd-practice](areas/MyMemoryEngine/docs/standards/standard-gtd-practice.md) et [standard-second-brain-practice](areas/MyMemoryEngine/docs/standards/standard-second-brain-practice.md), vierges au départ.
 
 ## Accès

@@ -5,14 +5,14 @@ description: À utiliser dès le premier message de toute conversation dans un p
 
 # Mémoire : conversation ↔ projet
 
-**Version du moteur : 6.0.30.** Si `_memory_engine/Conventions.md` annonce une autre version, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
+**Version du skill : 1.0.** Le moteur (`_memory_engine/Conventions.md`, « Versions des skills ») dit quelle version de ce skill il attend ; si elle diffère de celle-ci, ce skill est périmé : dis-le à l'utilisateur, qui le redéploie.
 
-La mémoire est un dépôt GitHub privé de l'utilisateur. Les réglages de l'utilisateur (propriétaire, langue, tâches) sont dans `_memory_engine/settings.md`. Ses règles sont dans `_memory_engine/Conventions.md` : en cas d'écart, elles priment sur ce skill. Réponds en français.
+La mémoire est un dépôt GitHub privé de l'utilisateur. Les réglages de l'utilisateur (propriétaire, langue, tâches) sont dans `areas/MyMain/docs/settings.md`. Ses règles sont dans `_memory_engine/Conventions.md` : en cas d'écart, elles priment sur ce skill. Réponds en français.
 
 Correspondances (noms exacts) :
 - projet Claude « X » → `areas/X/` (fiche area `areas/X/Readme.md`) ;
 - conversation « Y » → `areas/X/projects/Y.md` ;
-- conversation « Main » → fichiers racine (section 9).
+- conversation « Main » → la Home de l'area MyMain, tableaux de bord à la racine (section 9).
 
 **`sources/linkedin/` n'est touché que par la collecte et le rangement LinkedIn** (section 9) : c'est un point de stockage à côté de `areas/`, rempli par l'agent `linkedin-collect`, avec son registre `sources/linkedin/registry.md`. Hors de ces deux tâches, ne le lis pas à l'ouverture, n'y écris rien, ne propose pas de le mettre au carré, et ne fais aucun lien vers lui. Les notes rangées vivent dans `areas/X/docs/resources/` : ce sont des documents de l'area ([[Source filing method]]).
 
@@ -88,6 +88,8 @@ Présente d'abord le contexte en un bloc (point 1), puis pose les questions **un
 - **hypothèses implicites** : ce que le projet suppose sans l'avoir dit (moyens, données, dépendances).
 Arrête quand plus aucune branche n'est ouverte, ou quand l'utilisateur dit stop. Écris le résultat dans la fiche, section **Cohérence** : verdict (cohérent, cohérent avec réserves, incohérent) et une ligne par point tranché ou accepté. Un projet incohérent ne se lance pas : propose de le recadrer ou de le noter en idée.
 
+**Validateur** : au lancement, applique le skill `validation` (principes de l'utilisateur, chemin dans `settings.md`) en complément du check de cohérence, sans reposer ses questions ; il avertit, il ne bloque pas. **Une nouvelle area se lance par un projet de MyMain** (`areas/MyMain/projects/`).
+
 **Validation** : l'utilisateur valide objectif, critères, prochaine action, version visée (MyMemoryEngine) et le verdict de cohérence. Alors :
 - si un autre projet actif doit être fermé, fais d'abord son closing (section 5) ;
 - fiche Y : `phase: running`, `version` (projet de MyMemoryEngine seulement), `language` (seulement si elle diffère de l'area), **Critères de succès**, **Cohérence**, `session` = lien courant, ligne de Journal « lancement » ; retire l'idée correspondante du Readme si Y en vient ;
@@ -153,7 +155,7 @@ Depuis la conversation **Main seulement**, sans attendre de validation (tout est
 
 ## 9. Conversation Main (fichiers racine)
 Si le dépôt n'est pas encore installé (il reste des `<votre-compte>/<votre-memoire>`), Main commence par l'installation : clone https://github.com/dbaelipro/my-memory-dian à côté et suis son `INSTALL.md`.
-La conversation « Main », hors area, est **très légère** : pas de question sur l'area, pas de fiche projet. Elle fait six choses, rien d'autre :
+La conversation « Main » est la Home de l'area **MyMain** (l'utilisateur lui-même : pilotage, organisation, veille, routines, principes) ; elle est **très légère** : pas de question sur l'area, pas de fiche projet. Elle fait six choses, rien d'autre :
 - **contrôler l'ordre des projets** : lire `SESSIONS.md` et la ligne Next des Readme, signaler à l'utilisateur une area sans projet actif ou un ordre à revoir ; elle ne décide rien à la place des conversations de projet ;
 - **collecter les sources gardées**, au mot « collecte », ou quand la revue hebdomadaire (section 11) signale un retard : lancer **l'un après l'autre**, car ils partagent un seul onglet Chrome, l'agent `source-collect` (pages web, Substack, YouTube) puis l'agent `linkedin-collect` (posts LinkedIn enregistrés), tous deux déployés dans `.claude/agents/`, modèle Haiku (si la session ne les propose pas, un sous-agent Haiku qui suit la notice `_memory_engine/agents/<nom>.md`). L'échec de l'un n'empêche pas l'autre. « collecte web », « collecte substack », « collecte youtube » ou « collecte linkedin » : cette source seulement. Il faut l'ordinateur de l'utilisateur allumé, Chrome ouvert et l'extension Claude connectée ; depuis le cloud ou le téléphone, ouvrir pour cela une seule session Remote Control, qui lance les deux. Tâche mécanique : Main reste léger, vérifie les deux comptes rendus et n'en fait qu'un : les notes arrivées, le projet que chacune pourrait aider, ce qui est resté de côté et pourquoi ;
 - **ranger d'anciennes notes LinkedIn restées dans `sources/linkedin/`**, à la demande de l'utilisateur, area par area : `python3 _memory_engine/bin/linkedin.py pending` dit ce qui reste, `python3 _memory_engine/bin/linkedin.py move <Area>` déplace les notes dans `areas/<Area>/docs/resources/` (texte intact, rien n'est résumé) ; corriger les liens qui pointaient vers `sources/linkedin/`, puis un commit `racine : <Area> rangé` ;

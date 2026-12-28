@@ -452,8 +452,8 @@ def cmd_video(url, area):
 
 
 def bookmarks_folder():
-    """Nom du dossier de favoris à lire, d'après `_memory_engine/settings.md` (« Dossier de favoris : `nom` »)."""
-    m = re.search(r"Dossier de favoris[^`\n]*`([^`]+)`", (ROOT / "_memory_engine" / "settings.md").read_text(encoding="utf-8"))
+    """Nom du dossier de favoris à lire, d'après `areas/MyMain/docs/settings.md` (« Dossier de favoris : `nom` »)."""
+    m = re.search(r"Dossier de favoris[^`\n]*`([^`]+)`", (ROOT / "areas" / "MyMain" / "docs" / "settings.md").read_text(encoding="utf-8"))
     if not m:
         raise SystemExit("settings.md : ligne « Dossier de favoris : `nom` » absente")
     return m.group(1)
