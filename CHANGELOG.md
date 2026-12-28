@@ -15,6 +15,7 @@ Versions 6.1.0, 6.1.1 et 6.1.2. Le moteur ne nomme plus personne : tout ce qui v
 - **Standard `standard-deep-research`** pour cadrer un deep research.
 
 - **Standard `standard-perfection-game`** (6.1.1) : une note sur 10 au closing, ce qui ferait un 10 devient une idée, jamais un projet.
+- **Routines décrites dans MyMain** : `areas/MyMain/docs/Mes routines.md` donne les routines d'exemple (veille, rangement, revue du samedi, exercice du jour) et la façon de les mettre en place dans la Home de MyMain.
 - **Exercice du jour** (6.1.2, facultatif) : la veille quotidienne pose une question et garde la réponse ; la forme se règle dans la ligne « Routines » de `areas/MyMain/docs/settings.md`.
 
 **Pour passer de la 6.0 à la 6.1**

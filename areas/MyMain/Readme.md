@@ -41,6 +41,7 @@ updated: 2026-12-28
 ## 3. Bon à savoir
 - Vos réglages : [[settings]] (`docs/settings.md`), tout ce que le moteur sait de vous.
 - Votre validateur : [[Validateur MyMain]].
+- Vos routines : [[Mes routines]] (veille, rangement, revue du samedi, exercice du jour), à mettre en place dans la Home de MyMain.
 - Les tableaux de bord sont à la racine : `MAIN.md`, `SESSIONS.md`, `REVUE.md`, `VEILLE.md`.
 
 ## Messages
