@@ -2,6 +2,8 @@
 
 Une mémoire personnelle que Claude tient à votre place, pour finir vos projets un par un au lieu de les laisser s'éparpiller.
 
+> **Pour comprendre d'où ça vient et pourquoi : [l'interview « Ne sommes-nous pas en train de réinventer la roue ? »](https://github.com/dbaelipro/my-memory-dian/blob/main/ARTICLE.md).** Son auteur y répond, six semaines après le début, aux questions d'un CTO : à quoi ça sert, ce que ça coûte, ce qui marche et ce qui reste à découvrir. Lecture de dix minutes, avant ou après l'installation.
+
 ## Le problème
 
 Vous travaillez avec Claude sur plusieurs sujets : votre carrière, un outil technique, un voyage. Chaque conversation produit du contexte, des décisions et des apprentissages. Puis la conversation s'allonge, vous en ouvrez une nouvelle, et presque tout est à réexpliquer. Les sujets se mélangent, les travaux restent ouverts, et rien ne dit lequel avancer aujourd'hui.
@@ -231,7 +233,7 @@ Notez au fil de l'eau chaque endroit où vous hésitez, attendez ou devinez, pui
 
 ## Pour aller plus loin
 
-- [L'article](https://github.com/dbaelipro/my-memory-dian/blob/main/ARTICLE.md) : une interview par le moteur lui-même, pour comprendre pourquoi et comment il est né.
+- [L'interview](https://github.com/dbaelipro/my-memory-dian/blob/main/ARTICLE.md) : l'article en questions-réponses, pour comprendre pourquoi et comment le système est né.
 - [Guide](_memory_engine/Guide.md) : comment ça marche, structure, architecture, extensions, limites.
 - [Conventions](_memory_engine/Conventions.md) : les règles, qui priment sur le skill.
 - [Notes de version](https://github.com/dbaelipro/my-memory-dian/blob/main/CHANGELOG.md) : les grandes étapes du modèle et comment passer de l'une à l'autre.
