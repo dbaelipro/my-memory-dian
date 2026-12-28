@@ -23,14 +23,14 @@ updated: 2026-12-28
 
 **Projets** : aucun. Une nouvelle area se lance par un projet de MyMain, de la fiche au Readme de l'area.
 
-**Next** : écrire vos principes dans [[Validateur MyMain]], puis renseigner [[settings]].
+**Next** : adapter les principes de [[Validateur MyMain]], puis renseigner [[settings]].
 
 ## 2. Manques et idées
 **Manques** (sévérité : haute, moyenne, basse)
 
 | Manque | Sévérité |
 |---|---|
-| Vos principes ne sont pas encore écrits | Moyenne |
+| Les principes du validateur sont un exemple à adapter | Moyenne |
 
 **Idées** (difficulté : faible, moyenne, forte ; incrément au format PDCA : Plan → Do → Check → Act)
 
