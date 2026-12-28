@@ -4,7 +4,7 @@ Les grandes étapes du modèle MyMemoryEngine, pour celles et ceux qui l'utilise
 
 ## 6.1 — Moi et le moteur, séparés (2026-12-28)
 
-Versions 6.1.0 et 6.1.1. Le moteur ne nomme plus personne : tout ce qui vous est propre vit dans votre area **MyMain**.
+Versions 6.1.0, 6.1.1 et 6.1.2. Le moteur ne nomme plus personne : tout ce qui vous est propre vit dans votre area **MyMain**.
 
 **Nouveautés**
 - **Area MyMain** : vous-même (priorités, routines, veille, principes). La conversation Main en est la Home. Une nouvelle area se lance par un projet de MyMain.
@@ -15,6 +15,7 @@ Versions 6.1.0 et 6.1.1. Le moteur ne nomme plus personne : tout ce qui vous est
 - **Standard `standard-deep-research`** pour cadrer un deep research.
 
 - **Standard `standard-perfection-game`** (6.1.1) : une note sur 10 au closing, ce qui ferait un 10 devient une idée, jamais un projet.
+- **Exercice du jour** (6.1.2, facultatif) : la veille quotidienne pose une question et garde la réponse ; la forme se règle dans la ligne « Routines » de `areas/MyMain/docs/settings.md`.
 
 **Pour passer de la 6.0 à la 6.1**
 1. Créez `areas/MyMain/` (Readme et `docs/`), déplacez-y `_memory_engine/settings.md` vers `areas/MyMain/docs/settings.md`.

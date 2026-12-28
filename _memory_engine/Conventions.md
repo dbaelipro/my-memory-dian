@@ -1,6 +1,6 @@
 ---
 type: system
-version: 6.1.1
+version: 6.1.2
 updated: 2026-12-28
 ---
 # Conventions
@@ -37,14 +37,14 @@ Chaque geste du système a son standard, une page, avec son « bon » visible et
 %% Chaque skill a sa propre version, indépendante de celle du moteur (6.1 : tous repartent à 1.0). Le moteur dit laquelle il attend ; `sessions.py` compare avec la ligne « Version du skill » de chaque `SKILL.md`. Un skill ne se redéploie que lorsque sa version change. Fusionner deux skills se décidera à l'usage, si cela a du sens. %%
 - `content-review` : 1.1
 - `memory-engine` : 1.1
-- `personal-monitoring` : 1.0
+- `personal-monitoring` : 1.1
 - `second-brain` : 1.0
 - `validation` : 1.1
 
 ## Orchestration
 - **Réglages** : tout ce qui est propre à l'utilisateur (propriétaire, dépôt, langue, tâches planifiées, pratique) est dans `areas/MyMain/docs/settings.md`, seul fichier à remplacer pour un autre utilisateur. **Le moteur ne nomme jamais l'utilisateur** : il dit « l'utilisateur », ce qui rend la démo simple à mettre à jour (copie du moteur sans adaptation, hors `settings.md`).
 - **Skills** : `memory-engine` déroule le rituel (démarrage, phases, closing, Main, revue hebdomadaire) ; `second-brain` manipule les sources ; `personal-monitoring` fait la veille ; `validation` valide une démarche d'après les principes de l'utilisateur ; chacun applique les standards ci-dessus et porte sa propre version (voir « Versions des skills »).
-- **Tâches planifiées** : les **messages du moteur** (chaque matin vers 6 h, dans le fil d'amélioration continue : retours d'usage et messages de MyMemoryEngine pris et mis en place, décisions de l'utilisateur seulement pour ce qui change son objectif), la **revue hebdomadaire** du samedi (préparation seule, puis cérémonie dans Main avec `/memory-engine revue`, prompt `prompts/revue-hebdomadaire.md`) et la **veille quotidienne** (skill `personal-monitoring`, comptes rendus dans `VEILLE.md` à la racine, dans un même fil ; un deep research accepté se lance dans la conversation de l'area concernée, jamais dans le fil de la veille). `SESSIONS.md` est régénéré par chaque session avec `_memory_engine/bin/sessions.py`, jamais à la main.
+- **Tâches planifiées** : les **messages du moteur** (chaque matin vers 6 h, dans le fil d'amélioration continue : retours d'usage et messages de MyMemoryEngine pris et mis en place, décisions de l'utilisateur seulement pour ce qui change son objectif), la **revue hebdomadaire** du samedi (préparation seule, puis cérémonie dans Main avec `/memory-engine revue`, prompt `prompts/revue-hebdomadaire.md`) et la **veille quotidienne** (skill `personal-monitoring`, comptes rendus dans `VEILLE.md` à la racine, dans un même fil ; un deep research accepté se lance dans la conversation de l'area concernée, jamais dans le fil de la veille). La **forme** des routines et de l'exercice du jour appartient à l'utilisateur (document nommé par la ligne « Routines » de `settings.md`) ; le moteur ne fait que les lancer. `SESSIONS.md` est régénéré par chaque session avec `_memory_engine/bin/sessions.py`, jamais à la main.
 - **Revue de cohérence des areas** (à la demande, `/memory-engine revue-areas`) : prompt `prompts/revue-areas.md`, décisions dans `areas/MyMemoryEngine/docs/Areas coherence.md`, créé à la première revue.
 - **Contrôle** : `sessions.py` vérifie la mémoire (types et phases connus, un seul projet actif par area, `session` et `weight`, `waiting_since`, agents déployés, skills à la version que le moteur attend, liens à alias dans les tableaux).
 - **Mise au carré** d'une area (format v6, Readme en trois parties) : depuis Main seulement, sans attendre de validation, une area par commit, sauf area à projet actif.

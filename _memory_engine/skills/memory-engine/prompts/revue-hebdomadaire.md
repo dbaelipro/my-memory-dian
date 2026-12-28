@@ -1,7 +1,7 @@
 ---
 type: system
 command: tâche planifiée « Revue hebdomadaire » (samedi matin)
-updated: 2026-12-17
+updated: 2026-12-28
 ---
 # Revue hebdomadaire
 
@@ -40,5 +40,6 @@ Les trois temps de GTD (*get clear*, *get current*, *get creative*). Annonce où
 5. **Priorités** de `MAIN.md` : à jour avec les poids ? une échéance passée ? un seul ordre pour tous les projets.
 6. **Une semaine à venir** : quel est LE projet de la semaine, et sa première action ? Une seule réponse.
 7. **Prendre du recul** (*get creative*) : une idée du Readme à promouvoir, un projet à abandonner (`cancelled`), une area sans projet à réveiller. Une seule suggestion à la fois, sans insister.
-8. **Clôture** : mets à jour `MAIN.md` (Priorités, Inbox, Messages) et `REVUE.md`, enregistre, et résume en cinq lignes ce qui a été décidé.
+8. **Retour sur l'exercice** : si `settings.md` a une ligne « Routines », lis le document qu'elle nomme, relis les phrases de la semaine (lignes « Exercice » de `VEILLE.md` au statut `fait`) et pose sa question du samedi. Aucune phrase cette semaine : dis-le en une ligne et passe.
+9. **Clôture** : mets à jour `MAIN.md` (Priorités, Inbox, Messages) et `REVUE.md`, enregistre, et résume en cinq lignes ce qui a été décidé.
 L'utilisateur peut dire « stop » à tout moment : ce qui est décidé est déjà écrit, le reste attend la semaine suivante.
