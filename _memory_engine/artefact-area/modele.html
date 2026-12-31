@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITRE__</title>
+<meta name="claude:search" content="Page de suivi d'un domaine de vie ou de travail en cinq onglets : cap, progression, points à trancher, sources gardées et utilisées, satisfaction. Sombre, lisible sur téléphone. Autres noms : obeya personnelle, tableau de bord d'area, fiche d'état.">
+<style>
+:root{color-scheme:dark;--bg:#0b1026;--mid:#141b3a;--ink:#fff;--soft:#bcc5e0;--line:#303a66;--ok:#7fd1a0;--warn:#f2b66d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header,section{padding:20px max(4vw,16px)}header>*,section>*{max-width:68ch;margin-inline:auto}
+h1{font-weight:300;font-size:clamp(24px,5.4vw,34px);line-height:1.1;margin:0 0 6px}
+h2{font-weight:600;font-size:19px;margin:0 0 8px}p{margin:0 0 10px}.soft{color:var(--soft);font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:0 max(4vw,16px) 8px;max-width:calc(68ch + 8vw);margin:auto}
+nav a{color:#fff;text-decoration:none;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:9px 16px;font-size:16px}
+nav a[aria-current]{background:#fff;color:#0b1026;border-color:#fff}
+ul{margin:0;padding:0;list-style:none}li{padding:10px 0;border-top:1px solid var(--line)}
+li b{color:var(--soft);font-weight:400;font-size:15px;display:block}
+.q{border-left:3px solid var(--ok);padding-left:12px;margin:0 0 12px}.q small{display:block;color:var(--soft);font-size:14px}
+.warn{border-left-color:var(--warn)}.big{font-size:44px;font-weight:300;line-height:1;color:#ffd98a;display:block}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:15px}.src{font-size:13px;color:var(--soft);display:block}.tl{border-left:2px solid var(--line);margin-left:max(4vw,16px);padding-left:18px}.tl.now{border-left-color:#ffd98a}.mes p{margin:10px 0 0}strong{font-weight:600}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:8px 0}.bar i{display:block;height:8px;border-radius:4px;background:#ffd98a}
+#rd{margin:10px 0 8px}#rd p{margin:0 0 2px}
+</style></head><body>
+<header><p class="soft" id="ar">Area</p><h1 id="t"></h1><div class="q" id="rd"></div><p class="soft" id="fresh"></p></header>
+<nav id="nav"></nav>
+<main id="m"></main>
+<script>
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const src=s=>s?`<span class="src">${e(s)}</span>`:'';
+const none='<p class="soft">Tes notes ne le disent pas.</p>';
+const list=(a,f)=>a&&a.length?`<ul>${a.map(f).join('')}</ul>`:none;
+const li=x=>`<li>${x.d?`<b>${e(x.d)}</b>`:''}${x.dit?`« ${e(x.t.replace(/^«\s*|\s*»$/g,''))} » <span class="src">dit le ${e(x.dit)}</span>`:e(x.t)}${src(x.src)}</li>`;
+const bar=m=>`<div class="mes"><p>${e(m.l)} : <strong>${e(m.v)}</strong> sur ${e(m.sur)}</p><div class="bar"><i style="width:${Math.min(100,Math.round(100*m.n/m.max))}%"></i></div></div>`;
+const V={
+cap:()=>`<section><h2>Constat de Claude</h2><p>${e(D.constat)}</p></section>${D.pourquoi.some(p=>p!==RD)?`<section><h2>Ce que tu veux y tenir</h2>${D.pourquoi.filter(p=>p!==RD).map(p=>`<div class="q"><p>« ${e(p.t)} »</p><small>${p.r?e(p.r)+', ':''}dit le ${e(p.dit)}</small></div>`).join('')}</section>`:''}
+<section><h2>Où ça va</h2><p>${e(D.cap.objectif)}</p><p class="soft">${e(D.cap.apres)}</p></section>
+<section><h2>Prochaine étape</h2>${list(D.prochaine,li)}</section>`,
+traj:()=>{const T=D.trajectoire;return`<section class="tl"><h2>D'où tu viens</h2>${list(T.fait,li)}</section>
+<section class="tl now"><h2>En ce moment</h2><p>${e(T.encours.t)}</p>${T.encours.note?`<p class="soft">${e(T.encours.note)}</p>`:''}${(T.encours.mesures||[]).map(bar).join('')}${T.encours.avance&&T.encours.avance.length?`<p class="soft" style="margin-top:14px">Ces deux dernières semaines, depuis le ${e(D.depuis)} :</p>${list(T.encours.avance,li)}`:''}</section>
+<section class="tl"><h2>Vers où</h2>${list(T.ensuite,li)}</section>`},
+dur:()=>`<section><h2>À trancher, ce qui coince</h2>${list(D.durs,li)}</section>`,
+sb:()=>{const s=D.sources,u=s.citees+(s.ailleurs||0),p=s.rangees?Math.min(100,Math.round(100*(s.reprises??u)/s.rangees)):0;return`<section><h2>Tes sources gardées, et ce qui en sert</h2><div class="three"><p><span class="big">${s.rangees}</span>gardées</p><p><span class="big">${s.citees}</span>reprises dans cette area</p><p><span class="big">${s.ailleurs||0}</span>reprises dans une autre area</p></div><div class="bar"><i style="width:${p}%"></i></div>${s.reprises?`<p><b>${s.reprises}</b> source${s.reprises>1?'s':''} reprise${s.reprises>1?'s':''} en tout, dont <b>${s.servies||0}</b> dans une note de travail ou une fiche de projet.${(s.servies||0)<s.reprises?' Les autres ne sont que listées dans un inventaire ou dans la page d\'accueil d\'une area.':''}</p>`:''}<p>${e(s.note)}</p>${s.liste&&s.liste.length?`<ul>${s.liste.map(x=>`<li><b>${e(x.d)} · ${e(x.etat)}</b>${e(x.t)}</li>`).join('')}</ul>`:''}${s.autres?`<p class="soft">Et ${s.autres} autres, plus anciennes.</p>`:''}<p class="src">${e(s.methode)}</p></section>`},
+sat:()=>`<section><h2>Ta satisfaction</h2>${D.satisfaction.length?list(D.satisfaction,x=>`<li><b>${e(x.d)} · ${e(x.n)} sur 10</b>${e(x.pourquoi||'')}</li>`):"<p>Tu ne l'as pas encore donnée pour cette area.</p>"}<p class="soft">Elle vient de toi seul : dis à Claude « ${e(D.area)} : N sur 10, parce que… ». Rien ne la calcule à ta place. Chaque chiffre s'ajoute à la suite, avec sa date, pour voir la tendance.</p></section>`};
+const T=[['cap','Cap'],['traj','Trajectoire'],['dur','À trancher'],['sb','Sources'],['sat','Satisfaction']];
+function route(){const h=T.find(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):'cap';$('m').innerHTML=V[h]();$('nav').innerHTML=T.map(t=>`<a href="#${t[0]}"${t[0]===h?' aria-current="page"':''}>${t[1]}</a>`).join('');scrollTo(0,0)}
+const RD=D.pourquoi.find(p=>/raison d.être/i.test(p.r||''));$('t').textContent=D.titre||D.area.replace(/([a-z])([A-Z])/g,'$1 $2');$('rd').innerHTML=RD?`<p>« ${e(RD.t)} »</p><small>ta raison d'être, dite le ${e(RD.dit)}</small>`:`<p class="soft">Tes notes ne disent pas encore la raison d'être de cette area.</p>`;$('fresh').textContent=`État de tes notes au ${D.maj}. La note d'où vient une ligne est nommée en petit dessous.`;document.title=D.area+' : état';
+addEventListener('hashchange',route);route();
+</script></body></html>

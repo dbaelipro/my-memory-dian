@@ -81,9 +81,9 @@ _memory_engine/            le moteur : rien de votre contenu
   CHANGELOG.md             historique des versions du moteur
   skills/memory-engine/    source du skill principal, à installer sur votre compte Claude
   skills/second-brain/     skill des sources : capture, rangement dans docs/resources/, consolidation, recherche
-  skills/personal-monitoring/  veille quotidienne : au plus trois sujets utiles aux projets en cours (option)
+  skills/memory-engine/prompts/veille-quotidienne.md  veille quotidienne, lue par une tâche planifiée (option)
   skills/content-review/   skill consommateur d'exemple : relecture de contenus avec une grille
-  agents/                  agents (linkedin-collect), copiés dans .claude/agents/ pour Claude Code
+  agents/                  agents (collect-sources, projet-autonome), copiés dans .claude/agents/ pour Claude Code
   bin/sessions.py          génère SESSIONS.md et vérifie la mémoire
   standards/               un standard par geste : conversation, structure, documents, projet, moteur, et standard-standard
   tests/                   scénarios de test des skills
@@ -168,7 +168,7 @@ Trois rôles, pour étendre sans toucher au noyau :
 Une source qui disparaît laisse la mémoire intacte. Une source peut tourner sur un agent à modèle léger, avec son prompt versionné dans le dépôt.
 
 Trois extensions sont livrées en exemple :
-- **La collecte LinkedIn** (source) : l'agent `linkedin-collect`, lancé depuis la conversation Main, lit vos posts enregistrés par Claude dans Chrome (ordinateur allumé), les classe par area et les range directement dans `docs/resources/` de l'area, une note par post ; il inscrit chaque post vu au registre `sources/linkedin/registry.md` pour ne jamais le réimporter. Ce qui n'a pas d'area reste dans `sources/linkedin/Autres/`.
+- **La collecte LinkedIn** (source) : l'agent `collect-sources`, lancé depuis la conversation Main, lit vos posts enregistrés par Claude dans Chrome (ordinateur allumé), les classe par area et les range directement dans `docs/resources/` de l'area, une note par post ; il inscrit chaque post vu au registre `sources/linkedin/registry.md` pour ne jamais le réimporter. Ce qui n'a pas d'area reste dans `sources/linkedin/Autres/`.
 - **Les sources** (skill `second-brain`) : capture et rangement d'un article, d'un talk, d'un Google Doc ou d'un PDF, consolidation progressive, recherche dans une area.
 - **La relecture de contenus** (skill consommateur) : `content-review` relit un talk ou un long contenu avec une grille par type et prépare des retours pour l'auteur.
 

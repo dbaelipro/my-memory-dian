@@ -2,6 +2,28 @@
 
 Les grandes étapes du modèle MyMemoryEngine, pour celles et ceux qui l'utilisent. Le détail version par version, correctifs compris, est dans [`_memory_engine/CHANGELOG.md`](_memory_engine/CHANGELOG.md). Pour mettre votre mémoire à jour, voir [Mettre à jour le moteur](README.md#mettre-à-jour-le-moteur).
 
+## 6.2 — Des areas prêtes, des lancements tracés (2026-12-31)
+
+Versions 6.1.3 à 6.2.12. Le moteur vérifie davantage avant d'ouvrir : une area dit pourquoi elle existe, un projet ne se lance qu'avec votre accord écrit, et un seul projet avance par area.
+
+**Nouveautés**
+- **Blocage au lancement** : dans une area, un projet ne s'ouvre pas tant qu'un autre est actif (`python3 _memory_engine/bin/sessions.py gate "<Area>/<Projet>"`). Le plafond se règle par `max_active_projects` dans le Readme de l'area. Entre areas, aucune contrainte : seulement un rappel au-delà de cinq projets actifs.
+- **États d'une area** : idée, à préciser, prête, active, en veille. `sessions.py gate "<Area>/"` dit l'état d'une area et ce qui lui manque, `sessions.py areas` celui de toutes. Une area est prête quand vous avez dit sa raison d'être, ou jugé suffisante celle qui est écrite, à une date (`standard-area-launch`).
+- **Page d'area** (facultative) : une page par area prête, construite par `_memory_engine/artefact-area/construire.py` et tenue à jour par la revue du samedi (`standard-area-artifact`).
+- **Trace de validation au lancement** : `sessions.py` refuse un passage en `running` sans vos mots datés pour l'objectif, les critères et la cohérence.
+- **Trois sortes de travail** : les projets, un projet autonome au plus (`autonomous: true`, mené par l'agent `projet-autonome`) et les activités au long cours (`type: activity`, sans phase ni poids).
+- **Un seul agent de collecte**, `collect-sources` (pages web, Substack, YouTube, LinkedIn), à la place de `linkedin-collect` et `source-collect`.
+- **La veille devient une revue quotidienne** : veille, rangement, signaux et exercice, en un seul compte rendu. Le skill `personal-monitoring` est retiré ; son prompt vit dans `_memory_engine/skills/memory-engine/prompts/veille-quotidienne.md`.
+- **Dépendances entre areas** : une ligne facultative dans le Readme de l'area qui reçoit.
+
+**Pour passer de la 6.1 à la 6.2**
+1. Remplacez `_memory_engine/` par celui de la 6.2. Dans `.claude/agents/`, retirez `linkedin-collect.md` et `source-collect.md`, puis copiez `collect-sources.md` et `projet-autonome.md` depuis `_memory_engine/agents/`. Si vous aviez adapté les règles de classement de l'ancien agent, reportez-les dans la section « Choisir l'area » de `collect-sources.md`.
+2. Redéployez les skills `memory-engine` (1.7), `second-brain` (1.1) et `validation` (1.2). Retirez `personal-monitoring` de votre compte si vous l'aviez ajouté.
+3. Si vous avez une tâche planifiée de veille, changez le chemin qu'elle lit : `_memory_engine/skills/memory-engine/prompts/veille-quotidienne.md`. Corrigez de même `areas/MyMain/docs/Mes routines.md` et la ligne « Skills » de `areas/MyMain/docs/settings.md`.
+4. Remplacez `linkedin-collect` par `collect-sources` dans `CLAUDE.md`, `README.md` et `sources/linkedin/README.md`.
+5. Lancez `python3 _memory_engine/bin/sessions.py areas` : chaque area « à préciser » attend que vous disiez sa raison d'être, ou que vous jugiez suffisante celle qui est écrite. Rien n'est bloqué pour les projets déjà en cours.
+6. Lancez `python3 _memory_engine/bin/sessions.py` : il doit passer sans erreur.
+
 ## 6.1 — Moi et le moteur, séparés (2026-12-28)
 
 Versions 6.1.0, 6.1.1 et 6.1.2. Le moteur ne nomme plus personne : tout ce qui vous est propre vit dans votre area **MyMain**.

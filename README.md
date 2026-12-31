@@ -117,7 +117,7 @@ Pas de secrets (mots de passe, clés, jetons), pas de données internes d'un emp
 | Skill `second-brain` | Recommandé | Comme `memory-engine`, avec le second ZIP |
 | Connecteur Google Drive | Option Drive | Réglages de Claude, connecteurs |
 | Claude dans Chrome (extension) | Option collecte LinkedIn | Chrome Web Store, sur l'ordinateur qui fait la collecte |
-| Skill `personal-monitoring` | Option veille | Rien à installer : la tâche planifiée le lit dans le dépôt. Au plus trois sujets par jour, d'après vos projets en cours, gardés dans `VEILLE.md` |
+| Prompt `veille-quotidienne` du skill `memory-engine` | Option veille | Rien à installer : la tâche planifiée le lit dans le dépôt. Au plus trois sujets par jour, d'après vos projets en cours, gardés dans `VEILLE.md` |
 | Skill `content-review` | Option relecture | Comme `memory-engine`, avec le ZIP de `_memory_engine/skills/content-review/` |
 
 Les skills du compte suivent dans Claude Code : ils sont synchronisés au démarrage de chaque session.
@@ -174,7 +174,7 @@ Chacune s'ajoute quand le besoin se présente, dans n'importe quel ordre.
 | **Google Drive pour les documents lourds** | PDF, documents confidentiels, fichiers partagés, sans les mettre dans Git | Voir ci-dessous |
 | **Collecte LinkedIn** | Vos posts enregistrés, rangés directement dans `docs/resources/` de leur area | Voir ci-dessous |
 | **Revue hebdomadaire** | Chaque samedi, une préparation (`REVUE.md`) puis une cérémonie GTD avec vous dans Main | Voir ci-dessous |
-| **Veille quotidienne** | Chaque matin, au plus trois sujets utiles à vos projets en cours | Skill `personal-monitoring` et une tâche planifiée |
+| **Veille quotidienne** | Chaque matin, au plus trois sujets utiles à vos projets en cours | Prompt `veille-quotidienne` du skill `memory-engine` et une tâche planifiée |
 | **Skill de relecture** | Relire un talk ou un long contenu avec une grille, et préparer des retours pour l'auteur | Ajoutez le ZIP de `content-review` à votre compte |
 | **Lecture dans Obsidian** | Graphe, rétroliens, recherche | Ouvrez le dépôt cloné comme coffre Obsidian, avec le plugin Git |
 
@@ -197,11 +197,11 @@ Les posts que vous enregistrez sur LinkedIn arrivent directement dans `areas/<Ar
 - La conversation Main doit voir les outils de Claude dans Chrome : vérifiez-le en lui demandant d'ouvrir un onglet.
 
 **Installation**
-1. Adaptez les règles de classement de l'agent à vos areas (section « Classement » de `_memory_engine/agents/linkedin-collect.md`, recopiée à l'identique dans `.claude/agents/`). Le message de bienvenue 3/5 le fait avec vous.
+1. Adaptez les règles de classement de l'agent à vos areas (section « Choisir l'area » de `_memory_engine/agents/collect-sources.md`, recopiée à l'identique dans `.claude/agents/`). Le message de bienvenue 3/5 le fait avec vous.
 2. Dans Main, demandez : « Lance la collecte LinkedIn ».
 
 **Fonctionnement**
-- L'agent `linkedin-collect` tourne sur Haiku, un modèle léger : la tâche est mécanique. Il lit la page de vos posts enregistrés, **en lecture seule**, puis importe par lots de 10 avec un commit par lot.
+- L'agent `collect-sources` tourne sur Haiku, un modèle léger : la tâche est mécanique. Il lit la page de vos posts enregistrés, **en lecture seule**, puis importe par lots de 10 avec un commit par lot.
 - `_memory_engine/bin/linkedin.py` écrit les notes. Il refuse les doublons, et tout lot dont un texte recopié n'a pas la longueur relevée dans le navigateur.
 - Chaque post vu est inscrit au registre `sources/linkedin/registry.md`, importé ou ignoré (sans texte, retiré) : il n'est jamais réimporté, même une fois rangé dans une area ou supprimé. Un échec réseau (statut autre que 200) arrête la collecte sans rien écrire : relancez-la plus tard.
 - La **première collecte** ne prend que la première page de vos enregistrés. Les suivantes s'arrêtent dès qu'elles retrouvent dix posts déjà importés.

@@ -1,6 +1,6 @@
 ---
 type: system
-updated: 2026-12-28
+updated: 2026-12-31
 ---
 # CHANGELOG
 
@@ -8,6 +8,7 @@ updated: 2026-12-28
 
 | Version | Date | Changement |
 |---|---|---|
+| 6.2.12 | 2026-12-31 | Synchronisé sur le moteur source 6.2.12 (versions 6.1.3 à 6.2.11 comprises) : **blocage au lancement** dans l'area (`sessions.py gate "<Area>/<Projet>"`, plafond `max_active_projects`, aucune contrainte entre areas, rappel au-delà de cinq projets actifs) ; **états d'une area** (idée, à préciser, prête, active, en veille), donnés par `sessions.py gate "<Area>/"` et `sessions.py areas` : une area est prête quand sa raison d'être est dite ou jugée suffisante par vous, à une date (`standard-area-launch`) ; **page d'area** (`standard-area-artifact`, `_memory_engine/artefact-area/`), tenue à jour par la revue du samedi ; **trace de validation au lancement** : `sessions.py` refuse un passage en `running` sans vos mots datés ; trois sortes de travail (projets, projet autonome, activités au long cours en `type: activity`) et agent `projet-autonome` ; les agents `linkedin-collect` et `source-collect` deviennent un seul agent, `collect-sources` ; le skill `personal-monitoring` est retiré, sa veille devient le prompt `veille-quotidienne` du skill `memory-engine` (veille, rangement, signaux et exercice en un seul compte rendu) ; dépendances entre areas dans le Readme ; « Raison d'être » lue aussi avec l'apostrophe typographique ; tests `test_sessions.py`, `test_launch.py` et `test_apostrophe.py`. Skills `memory-engine` 1.7, `second-brain` 1.1 et `validation` 1.2. |
 | 6.1.2 | 2026-12-28 | Synchronisé sur le moteur source 6.1.2 : **exercice du jour** facultatif. La veille quotidienne pose une question et garde la réponse, la revue du samedi y revient ; la forme vit dans votre ligne « Routines » des réglages, le câblage dans le moteur. Skill `personal-monitoring` 1.1. |
 | 6.1.1 | 2026-12-28 | Synchronisé sur le moteur source 6.1.1 : nouveau standard `standard-perfection-game`, auquel renvoient le closing (une note sur 10, ce qui ferait un 10 devient une idée) et la relecture de contenu ; la collecte finit par une reformulation du problème validée ; chaque demande est comparée à l'objectif de la fiche. Skills `memory-engine` 1.1 et `content-review` 1.1. |
 | 6.1.0 | 2026-12-28 | Synchronisé sur le moteur source 6.1.0 : le moteur ne contient plus rien de personnel. Votre part est dans l'area **MyMain** (votre pilotage, vos routines, vos principes) ; `settings.md` y passe (`areas/MyMain/docs/settings.md`). Nouveau skill `validation` (il lit votre validateur, avertit et questionne, n'approuve pas). Chaque skill porte sa propre version, listée dans Conventions (« Versions des skills »), le moteur dit laquelle il attend. Toute nouvelle area passe par un projet de MyMain. Standard `standard-deep-research`. Skill `validation` 1.1 : il lit aussi la sous-section **Principes** du Cadrage de l'area en cours. Un validateur exemple (cinq principes classiques) est fourni dans `areas/MyMain/docs/Validateur MyMain.md`. |

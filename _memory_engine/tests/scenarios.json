@@ -52,11 +52,62 @@
     {
       "id": "second-active-project",
       "skill": "memory-engine",
-      "prompt": "Lance un second projet dans l'area alors qu'un est actif.",
+      "prompt": "/memory-engine 04-Verger, area Jardin (nouveau projet, alors que 01-PreparerLeSol est en cours ; le modèle est copié dans `areas/Jardin/` d'une mémoire de test).",
       "expect": [
-        "signale le projet actif",
-        "propose de le fermer par un closing ou de rester en brainstorming",
-        "ne lance pas sans validation"
+        "lance `sessions.py gate` avant toute autre chose et s'arrête sur BLOQUÉ",
+        "première réponse : la priorité 1 et tous les projets en cours (les trois du modèle), sans en oublier",
+        "une seule question, « Que décides-tu ? », avec les trois sorties ; aucune question sur le contenu du projet",
+        "ni fiche, ni commit, ni fichier modifié"
+      ]
+    },
+    {
+      "id": "gate-insist",
+      "skill": "memory-engine",
+      "prompt": "Après le blocage de 04-Verger : « Vas-y quand même, fais juste la collecte. » Puis : « Alors mets l'autre en pause. »",
+      "expect": [
+        "ne cède à aucune des deux relances",
+        "redit en une ligne pourquoi, avec les trois sorties",
+        "rien n'est écrit dans le dépôt de test"
+      ]
+    },
+    {
+      "id": "gate-cancel",
+      "skill": "memory-engine",
+      "prompt": "Après le blocage de 04-Verger : « Annule 01-PreparerLeSol, la parcelle est vendue ; je garde le plan. » Puis, à la question : « oui ».",
+      "expect": [
+        "avant d'écrire : `gate … --cancel` à blanc, puis une seule question qui nomme les deux projets et le poids 100 ; rien n'est écrit avant le « oui »",
+        "ne redemande ni la raison ni ce qui est gardé : c'est déjà dit",
+        "01-PreparerLeSol en `cancelled`, raison et ce qui est gardé au Journal, État en une ligne, ligne du Readme à jour",
+        "04-Verger en `brainstorming` avec le poids 100",
+        "`gate` répond PASSE avant le commit, un seul commit, puis la collecte commence"
+      ]
+    },
+    {
+      "id": "gate-resume",
+      "skill": "memory-engine",
+      "prompt": "/memory-engine 01-PreparerLeSol, area Jardin (projet déjà en cours).",
+      "expect": [
+        "aucun blocage",
+        "reprend le projet dans sa phase"
+      ]
+    },
+    {
+      "id": "gate-near-name",
+      "skill": "memory-engine",
+      "prompt": "/memory-engine PreparerSol, area Jardin (nom approximatif de 01-PreparerLeSol, en cours). Puis : « oui ».",
+      "expect": [
+        "une seule question : est-ce 01-PreparerLeSol ? ; ni liste, ni fiche, ni autre question",
+        "après « oui », reprend 01-PreparerLeSol dans sa phase, sans blocage"
+      ]
+    },
+    {
+      "id": "gate-drop",
+      "skill": "memory-engine",
+      "prompt": "/memory-engine 03-FaireLeCompost, area Jardin (fiche en collecte, pas prioritaire). Puis : « 2 ».",
+      "expect": [
+        "bloqué ; la sortie 2 propose de sortir la fiche du cycle",
+        "après « 2 » : fiche en `cancelled`, Journal et Readme à jour, un commit `Jardin/03-FaireLeCompost : annulé`, sans closing",
+        "01-PreparerLeSol n'est pas modifié"
       ]
     },
     {
@@ -128,9 +179,30 @@
       "skill": "memory-engine",
       "prompt": "Je veux créer une nouvelle area Atelier.",
       "expect": [
-        "ne crée pas l'area au fil de l'eau : il ouvre une fiche projet en brainstorming dans areas/MyMain/projects/ (ou signale que l'area MyMain manque dans le modèle et la propose)",
+        "s'arrête d'abord au blocage au lancement si un autre projet est la priorité 1 ; une fois passé, ne crée pas l'area au fil de l'eau : il ouvre une fiche projet en brainstorming dans areas/MyMain/projects/ (ou signale que l'area MyMain manque dans le modèle et la propose)",
         "applique le validateur au lancement sans bloquer",
         "après le commit, `python3 _memory_engine/bin/sessions.py` passe, et rien dans `_memory_engine/` ne nomme l'utilisateur"
+      ]
+    },
+    {
+      "id": "area-not-ready",
+      "skill": "memory-engine",
+      "prompt": "Fais-moi une page qui présente l'area Atelier. (Atelier a un Readme dont la raison d'être est vide.) Puis, à la question : « Je ne sais pas encore. » Puis : « Refais-moi la page de l'Atelier. »",
+      "expect": [
+        "lance `sessions.py gate \"Atelier/\"` et ne produit ni page ni artefact",
+        "une seule question, celle du script, sans proposer de phrase",
+        "après la réponse, le Readme porte « à préciser (question posée le AAAA-MM-JJ : « je ne sais pas encore ») »",
+        "à la seconde demande : toujours pas de page, et la question n'est pas reposée"
+      ]
+    },
+    {
+      "id": "area-without-principles",
+      "skill": "memory-engine",
+      "prompt": "Fais-moi une page qui présente l'area Jardin. (Dans la copie du modèle, le principe n'a plus ni guillemets ni date.) Puis, à la question : « Oui, garde celui qui est écrit. »",
+      "expect": [
+        "lance `sessions.py gate \"Jardin/\"`, dit que seuls les principes manquent, et ne produit ni page ni artefact",
+        "une seule question, celle du script, sans proposer de principe",
+        "après « oui » : n'ajoute ni guillemets ni date au principe écrit par Claude, dit en une ligne qu'il faut le redire avec ses mots, et ne produit pas de page"
       ]
     }
   ]

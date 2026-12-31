@@ -17,7 +17,7 @@ La parcelle de 150 m² est ameublie, amendée et paillée, prête pour les semis
 - [ ] Chaque partie a sa source dans une fiche de `docs/resources/`.
 
 ## Cohérence
-%% Verdict du check de cohérence area ↔ projet au lancement (cohérent, avec réserves, incohérent) et une ligne par point tranché. %%
+%% Verdict du check de cohérence area ↔ projet au lancement (cohérent, avec réserves, incohérent) et une ligne par point tranché. Avant `running`, ajouter ici « ### Validation au lancement » : objectif, critères, cohérence, chacun avec les mots datés de l'utilisateur (standard-project-lifecycle). %%
 —
 
 ## État

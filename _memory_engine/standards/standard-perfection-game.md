@@ -2,8 +2,8 @@
 type: standard
 owner: user
 method: lean
-revision: 1
-updated: 2026-12-28
+revision: 2
+updated: 2026-12-29
 ---
 # Standard : noter avec le perfection game
 
@@ -23,6 +23,7 @@ Donner une note sur 10 qui dit quoi améliorer, pour un projet, un contenu ou un
 
 ## Points clés
 - **Pas de retenue sans proposition.** Raison : une note sans geste à faire n'aide personne.
+- **L'usage à long terme ne compte pas dans la note** : il devient un objectif à atteindre au `monitoring`, avec une date et le signe attendu. Raison : personne ne peut agir aujourd'hui sur ce que seul le temps prouvera (décision de l'utilisateur, 2026-12-29).
 - **Jamais une moyenne.** Raison : une moyenne cache un point bloquant.
 - **Sans proposition, écrire « aucune proposition »**, pas « parfait ». Raison : n'avoir rien trouvé ne prouve rien.
 - **Les améliorations sont des idées, pas des engagements.** Raison : on finit avant d'ouvrir.
@@ -34,7 +35,7 @@ Donner une note sur 10 qui dit quoi améliorer, pour un projet, un contenu ou un
 - **Sous 5** : désaccord de fond.
 
 ## À quoi ressemble « bon »
-« 8 sur 10. À garder : la démo s'installe en une ligne. Pour un 10 : la faire essayer par une personne extérieure (1), raccourcir le README (0,5), ajouter une capture (0,5). »
+« 8 sur 10. À garder : la démo s'installe en une ligne. Pour un 10 : la faire installer par un lecteur neuf et corriger ce qui le bloque (1), raccourcir le README (0,5), ajouter une capture (0,5). Hors note, objectif de monitoring : deux personnes l'utilisent encore dans un mois. »
 
 ## Cas
 - Clôture d'un projet : [[standard-project-lifecycle]] et skill `memory-engine`, closing, étape 1.

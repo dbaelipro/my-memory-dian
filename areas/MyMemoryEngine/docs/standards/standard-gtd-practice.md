@@ -3,7 +3,7 @@ type: standard
 owner: user
 method: gtd
 revision: 2
-updated: 2026-12-17
+updated: 2026-12-28
 ---
 # Standard : pratiquer GTD dans le brain
 
@@ -15,7 +15,7 @@ Finir les projets un par un : un résultat en cours par area, une prochaine acti
 ## Étapes (les cinq de GTD)
 1. **Capturer** : la conversation de l'area est le point d'entrée ; sans area, l'Inbox de `MAIN.md`. Raison : tout sortir de la tête, à sa place.
 2. **Clarifier** : actionnable ? Un résultat à plusieurs actions et avec une fin est un projet (une fiche), sans fin une area. `organizing` suit le Natural Planning Model : raison d'être, résultat visé, critères, prochaine action.
-3. **Organiser** : projets triés par `weight` dans `SESSIONS.md` ; une prochaine action par fiche ; `waiting_for` et `waiting_since` si l'on attend quelqu'un ; idées des Readme et `brainstorming` comme un jour peut-être ; référence dans `docs/`.
+3. **Organiser** : projets triés par `weight` dans `SESSIONS.md` ; une prochaine action par fiche ; `waiting_for` et `waiting_since` si l'on attend quelqu'un ; idées des Readme comme un jour peut-être (un projet en `brainstorming` compte, lui, parmi les projets en cours) ; référence dans `docs/`.
 4. **Réfléchir** : revue du samedi, préparation seule puis cérémonie dans Main (`/memory-engine revue`).
 5. **S'engager** : un projet actif par area, un seul ordre par `weight`, une première action pour la semaine. Raison : finir avant d'ouvrir.
 

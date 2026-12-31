@@ -329,7 +329,7 @@ def last():
         if m:
             dates.append(m.group(1))
     if not dates:
-        print("Aucune collecte : lancer l'agent linkedin-collect.")
+        print("Aucune collecte : lancer l'agent collect-sources (« collecte linkedin »).")
         return 0
     latest = max(dates)
     days = (datetime.strptime(TODAY, "%Y-%m-%d") - datetime.strptime(latest, "%Y-%m-%d")).days

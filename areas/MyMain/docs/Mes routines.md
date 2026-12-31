@@ -5,12 +5,12 @@ updated: 2026-12-28
 ---
 # Mes routines
 
-%% Modèle à adapter. Ici, la **forme** de vos routines ; le **câblage** est dans le moteur (skill `personal-monitoring`, prompts `veille-quotidienne` et `revue-hebdomadaire`), qui lit ce fichier par la ligne « Routines » de [[settings]]. Toutes les routines se déroulent dans la Home de MyMain (le projet Claude MyMain), dans un fil fixe : une tâche planifiée écrit toujours dans la même conversation. %%
+%% Modèle à adapter. Ici, la **forme** de vos routines ; le **câblage** est dans le moteur (prompts `veille-quotidienne` et `revue-hebdomadaire` du skill `memory-engine`), qui lit ce fichier par la ligne « Routines » de [[settings]]. Toutes les routines se déroulent dans la Home de MyMain (le projet Claude MyMain), dans un fil fixe : une tâche planifiée écrit toujours dans la même conversation. %%
 
 ## Les routines d'exemple
 | Routine | Quand | Ce qu'elle fait | Prompt (dans le moteur) |
 |---|---|---|---|
-| Veille quotidienne | chaque matin, 7 h 42 | cherche ce qui sert vos projets en cours, garde le compte rendu dans `VEILLE.md`, propose au plus quelques sujets | `_memory_engine/skills/personal-monitoring/prompts/veille-quotidienne.md` |
+| Veille quotidienne | chaque matin, 7 h 42 | cherche ce qui sert vos projets en cours, garde le compte rendu dans `VEILLE.md`, propose au plus quelques sujets | `_memory_engine/skills/memory-engine/prompts/veille-quotidienne.md` |
 | Rangement quotidien | chaque matin, 8 h 00 | range les sources en attente de la veille, de l'Inbox et des messages de `MAIN.md`, ne vous laisse que les décisions | à écrire à l'installation, d'après le skill `second-brain` |
 | Revue hebdomadaire | samedi, 8 h 12 | prépare `REVUE.md` (préparation seule) ; la cérémonie se fait avec vous dans Main, avec `/memory-engine revue` | `_memory_engine/skills/memory-engine/prompts/revue-hebdomadaire.md` |
 
@@ -21,7 +21,7 @@ updated: 2026-12-28
 4. Pour arrêter une routine, désactivez la tâche ; ne la supprimez pas, car la supprimer efface son fil.
 
 ## Exemple de texte d'une tâche (veille)
-> Veille quotidienne de 7 h 42, dans ce fil. Réponds en français. Dans le dépôt `<votre-compte>/<votre-memoire>` (clone-le s'il manque), fais `git pull --ff-only origin main`, puis lis et suis à la lettre `_memory_engine/skills/personal-monitoring/prompts/veille-quotidienne.md`. Si le dépôt est inaccessible, n'écris rien et dis ce qui a échoué.
+> Veille quotidienne de 7 h 42, dans ce fil. Réponds en français. Dans le dépôt `<votre-compte>/<votre-memoire>` (clone-le s'il manque), fais `git pull --ff-only origin main`, puis lis et suis à la lettre `_memory_engine/skills/memory-engine/prompts/veille-quotidienne.md`. Si le dépôt est inaccessible, n'écris rien et dis ce qui a échoué.
 
 ## Alerte projets actifs (exemple)
 Après la veille : si `python3 _memory_engine/bin/sessions.py` signale plus de 5 projets actifs sur tout le brain, le dire en une ligne avec la liste, sans rien décider.

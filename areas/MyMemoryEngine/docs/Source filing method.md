@@ -24,7 +24,7 @@ Zettelkasten n'est pas retenu : pas de second vocabulaire.
 | Archives | Fiches en `monitoring` ou `cancelled`, `docs/archives/` ; Drive partagé pour ce qui sort d'une area |
 
 ## CODE : le flux d'une source
-1. **Capture** : pour LinkedIn, l'utilisateur enregistre un post ; la collecte (agent `linkedin-collect`, depuis Main) l'écrit directement dans `docs/resources/` de son area (depuis 6.0.7), avec son URL, et l'inscrit au registre `sources/linkedin/registry.md` : il n'est jamais réimporté.
+1. **Capture** : pour LinkedIn, l'utilisateur enregistre un post ; la collecte (agent `collect-sources`, depuis Main) l'écrit directement dans `docs/resources/` de son area (depuis 6.0.7), avec son URL, et l'inscrit au registre `sources/linkedin/registry.md` : il n'est jamais réimporté.
 2. **Organize** : la note est déjà à sa place, telle quelle (texte source et URL) ; seules d'anciennes notes restées dans `sources/linkedin/` se rangent depuis Main (`linkedin.py move <Area>`). Un post, une area. Pas de résumé à ce stade. Les autres sources sont rangées dès la capture (voir ci-dessous).
 3. **Distill** : quand un projet utilise une note, il ajoute une couche de consolidation progressive.
 4. **Express** : ce que produisent les projets (documents de `docs/`, livrables) ; si une source change l'orientation de l'area, le Readme est mis à jour.
@@ -34,12 +34,12 @@ Une **source** est un contenu écrit par quelqu'un d'autre, gardé pour ce qu'il
 
 | Source | Capture | Où vit le contenu | Note dans `docs/resources/` |
 |---|---|---|---|
-| Post LinkedIn | l'utilisateur enregistre le post ; collecte par l'agent `linkedin-collect` depuis Main | `docs/resources/` de l'area, écrit par la collecte | La note elle-même, texte source intact |
-| Article Substack | l'utilisateur l'enregistre (liste **Enregistré**) ou donne l'adresse ; collecte par l'agent `source-collect` depuis Main, mot « collecte » (voir `_memory_engine/agents/source-collect.md`) ; refuse doublon, texte altéré, article payant tronqué | `docs/resources/` de l'area, texte intégral en Markdown | La note elle-même, texte source intact (`type: source`, `source: substack`) |
-| Page web, article, newsletter (hors Substack) | l'utilisateur la met dans son dossier de favoris Chrome « <votre-memoire> » ou donne l'URL ; collecte par l'agent `source-collect` depuis Main, mot « collecte » | Dans la note : texte de l'article, ou extraits si la page ne se lit pas en entier (`complete: false`) | Une note par page |
+| Post LinkedIn | l'utilisateur enregistre le post ; collecte par l'agent `collect-sources` depuis Main | `docs/resources/` de l'area, écrit par la collecte | La note elle-même, texte source intact |
+| Article Substack | l'utilisateur l'enregistre (liste **Enregistré**) ou donne l'adresse ; collecte par l'agent `collect-sources` depuis Main, mot « collecte » (voir `_memory_engine/agents/collect-sources.md`) ; refuse doublon, texte altéré, article payant tronqué | `docs/resources/` de l'area, texte intégral en Markdown | La note elle-même, texte source intact (`type: source`, `source: substack`) |
+| Page web, article, newsletter (hors Substack) | l'utilisateur la met dans son dossier de favoris Chrome « <votre-memoire> » ou donne l'URL ; collecte par l'agent `collect-sources` depuis Main, mot « collecte » | Dans la note : texte de l'article, ou extraits si la page ne se lit pas en entier (`complete: false`) | Une note par page |
 | Google Doc, Sheet, Slides | Lien donné par l'utilisateur ; lu par le connecteur Google Drive | Dans le Drive, jamais copié dans le dépôt | Fiche : lien, ce que c'est, pourquoi on le garde ; les couches s'ajoutent sur la fiche |
 | PDF, livre, document lourd ou « ne pas diffuser » | Fichier déposé dans le Drive partagé, au chemin `areas/<Area>/docs/` | Dans le Drive | Fiche : lien Drive, références (auteur, année, pages utiles) |
-| Vidéo YouTube | l'utilisateur l'enregistre dans sa liste de lecture « <votre-memoire> » ou donne l'URL ; collecte par l'agent `source-collect` depuis Main | Chez YouTube ; la transcription est dans la note | Note : lien, durée, description, transcription (repères `[mm:ss]`) |
+| Vidéo YouTube | l'utilisateur l'enregistre dans sa liste de lecture « <votre-memoire> » ou donne l'URL ; collecte par l'agent `collect-sources` depuis Main | Chez YouTube ; la transcription est dans la note | Note : lien, durée, description, transcription (repères `[mm:ss]`) |
 | Podcast, talk | URL | Chez l'hébergeur | Fiche : lien, durée, transcription ou notes si disponibles |
 
 **Frontmatter d'une note de source** : `type: source`, `source` (youtube, substack, web, gdoc, drive…), `complete` (texte entier ou non), `url`, `title`, `author`, `date` (publication), `saved` (capture), `area`, et `id` pour LinkedIn. Un post LinkedIn garde son `type: linkedin-post`.
@@ -51,7 +51,7 @@ Une **source** est un contenu écrit par quelqu'un d'autre, gardé pour ce qu'il
 - Pas de résumé à la capture, sauf si le projet en cours s'en sert tout de suite : alors une première couche.
 
 ## Collecter un article Substack
-Une seule voie, comme pour toute source web : « collecte » dans Main, agent `source-collect` ; la méthode est dans `_memory_engine/agents/source-collect.md`. Un podcast : la transcription n'est pas dans le corps de l'article (seulement notes et liens).
+Une seule voie, comme pour toute source web : « collecte » dans Main, agent `collect-sources` ; la méthode est dans `_memory_engine/agents/collect-sources.md`. Un podcast : la transcription n'est pas dans le corps de l'article (seulement notes et liens).
 
 ## Consolidation progressive
 Chaque couche s'ajoute sur la note elle-même, seulement quand elle sert :
